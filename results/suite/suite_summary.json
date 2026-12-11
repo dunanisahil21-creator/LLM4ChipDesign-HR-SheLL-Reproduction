@@ -1,0 +1,1330 @@
+[
+ {
+  "bench": "s27",
+  "status": "CORRECT",
+  "gen_s": 0.4,
+  "check_s": 0.01,
+  "key_bits": 36,
+  "redacted": 4,
+  "hubs": 2,
+  "coverage": 0.9,
+  "luts": 4,
+  "grid": 1,
+  "enlarge": 0,
+  "pre_bits": 214,
+  "post_bits": 36,
+  "route_share": 0.75,
+  "B2": 1.0,
+  "B6": 1.0,
+  "HD": 0.3766,
+  "fails": {},
+  "tfr_coverage": 0.9,
+  "lgc_gates": 2,
+  "lgc_at_depth0": 2,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 12,
+   "lut_input_chains": 6,
+   "output_chains": 6,
+   "m4": 12,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 1,
+   "final_side": 1,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 214,
+    "post_shrink": 36
+   },
+   "without_mux_chains": {
+    "pre_shrink": 816,
+    "post_shrink": 204
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.0,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c17",
+  "status": "CORRECT",
+  "gen_s": 0.42,
+  "check_s": 0.01,
+  "key_bits": 36,
+  "redacted": 4,
+  "hubs": 2,
+  "coverage": 1.0,
+  "luts": 3,
+  "grid": 1,
+  "enlarge": 0,
+  "pre_bits": 216,
+  "post_bits": 36,
+  "route_share": 0.714,
+  "B2": 1.0,
+  "B6": 1.0,
+  "HD": 0.4266,
+  "fails": {},
+  "tfr_coverage": 1.0,
+  "lgc_gates": 2,
+  "lgc_at_depth0": 2,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 10,
+   "lut_input_chains": 7,
+   "output_chains": 3,
+   "m4": 10,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 1,
+   "final_side": 1,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 216,
+    "post_shrink": 36
+   },
+   "without_mux_chains": {
+    "pre_shrink": 832,
+    "post_shrink": 176
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.0,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c432",
+  "status": "CORRECT",
+  "gen_s": 0.45,
+  "check_s": 0.21,
+  "key_bits": 268,
+  "redacted": 12,
+  "hubs": 4,
+  "coverage": 1.0,
+  "luts": 16,
+  "grid": 2,
+  "enlarge": 0,
+  "pre_bits": 850,
+  "post_bits": 268,
+  "route_share": 0.857,
+  "B2": 1.0,
+  "B6": 0.985,
+  "HD": 0.3792,
+  "fails": {},
+  "tfr_coverage": 1.0,
+  "lgc_gates": 8,
+  "lgc_at_depth0": 8,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 78,
+   "lut_input_chains": 38,
+   "output_chains": 40,
+   "m4": 78,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 2,
+   "final_side": 2,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 850,
+    "post_shrink": 268
+   },
+   "without_mux_chains": {
+    "pre_shrink": 3216,
+    "post_shrink": 1360
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.1,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c499",
+  "status": "CORRECT",
+  "gen_s": 0.47,
+  "check_s": 0.18,
+  "key_bits": 196,
+  "redacted": 21,
+  "hubs": 14,
+  "coverage": 0.8267,
+  "luts": 7,
+  "grid": 2,
+  "enlarge": 0,
+  "pre_bits": 840,
+  "post_bits": 196,
+  "route_share": 0.727,
+  "B2": 1.0,
+  "B6": 1.0,
+  "HD": 0.0081,
+  "fails": {},
+  "tfr_coverage": 0.8267,
+  "lgc_gates": 7,
+  "lgc_at_depth0": 7,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 42,
+   "lut_input_chains": 28,
+   "output_chains": 14,
+   "m4": 42,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 2,
+   "final_side": 2,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 840,
+    "post_shrink": 196
+   },
+   "without_mux_chains": {
+    "pre_shrink": 3136,
+    "post_shrink": 784
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.08,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c880",
+  "status": "CORRECT",
+  "gen_s": 0.46,
+  "check_s": 0.74,
+  "key_bits": 450,
+  "redacted": 39,
+  "hubs": 14,
+  "coverage": 0.7076,
+  "luts": 33,
+  "grid": 3,
+  "enlarge": 0,
+  "pre_bits": 1942,
+  "post_bits": 450,
+  "route_share": 0.766,
+  "B2": 1.0,
+  "B6": 0.965,
+  "HD": 0.1403,
+  "fails": {},
+  "tfr_coverage": 0.7076,
+  "lgc_gates": 25,
+  "lgc_at_depth0": 25,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 129,
+   "lut_input_chains": 75,
+   "output_chains": 54,
+   "m4": 129,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 3,
+   "final_side": 3,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 1942,
+    "post_shrink": 450
+   },
+   "without_mux_chains": {
+    "pre_shrink": 7472,
+    "post_shrink": 2256
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.55,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c1355",
+  "status": "CORRECT",
+  "gen_s": 0.43,
+  "check_s": 1.0,
+  "key_bits": 612,
+  "redacted": 55,
+  "hubs": 19,
+  "coverage": 1.0,
+  "luts": 55,
+  "grid": 4,
+  "enlarge": 1,
+  "pre_bits": 3508,
+  "post_bits": 612,
+  "route_share": 0.777,
+  "B2": 1.0,
+  "B6": 0.915,
+  "HD": 0.0125,
+  "fails": {},
+  "tfr_coverage": 1.0,
+  "lgc_gates": 36,
+  "lgc_at_depth0": 36,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 212,
+   "lut_input_chains": 94,
+   "output_chains": 118,
+   "m4": 212,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 3,
+   "final_side": 4,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 3508,
+    "post_shrink": 612
+   },
+   "without_mux_chains": {
+    "pre_shrink": 13728,
+    "post_shrink": 3580
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.74,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c1908",
+  "status": "CORRECT",
+  "gen_s": 0.48,
+  "check_s": 1.66,
+  "key_bits": 1328,
+  "redacted": 66,
+  "hubs": 23,
+  "coverage": 0.8295,
+  "luts": 86,
+  "grid": 4,
+  "enlarge": 0,
+  "pre_bits": 3514,
+  "post_bits": 1328,
+  "route_share": 0.821,
+  "B2": 1.0,
+  "B6": 0.99,
+  "HD": 0.4077,
+  "fails": {},
+  "tfr_coverage": 0.8295,
+  "lgc_gates": 43,
+  "lgc_at_depth0": 43,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 351,
+   "lut_input_chains": 211,
+   "output_chains": 140,
+   "m4": 351,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 4,
+   "final_side": 4,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 3514,
+    "post_shrink": 1328
+   },
+   "without_mux_chains": {
+    "pre_shrink": 13776,
+    "post_shrink": 6242
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 1.03,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c2670",
+  "status": "CORRECT",
+  "gen_s": 0.52,
+  "check_s": 7.04,
+  "key_bits": 1838,
+  "redacted": 120,
+  "hubs": 40,
+  "coverage": 0.7695,
+  "luts": 120,
+  "grid": 5,
+  "enlarge": 1,
+  "pre_bits": 5360,
+  "post_bits": 1838,
+  "route_share": 0.814,
+  "B2": 1.0,
+  "B6": 0.83,
+  "HD": 0.0946,
+  "fails": {},
+  "tfr_coverage": 0.7695,
+  "lgc_gates": 80,
+  "lgc_at_depth0": 80,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 534,
+   "lut_input_chains": 264,
+   "output_chains": 270,
+   "m4": 534,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 4,
+   "final_side": 5,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 5360,
+    "post_shrink": 1838
+   },
+   "without_mux_chains": {
+    "pre_shrink": 20480,
+    "post_shrink": 9314
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 6.06,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c3540",
+  "status": "CORRECT",
+  "gen_s": 0.5,
+  "check_s": 8.34,
+  "key_bits": 2082,
+  "redacted": 167,
+  "hubs": 59,
+  "coverage": 0.8826,
+  "luts": 154,
+  "grid": 6,
+  "enlarge": 1,
+  "pre_bits": 7886,
+  "post_bits": 2082,
+  "route_share": 0.8,
+  "B2": 1.0,
+  "B6": 0.94,
+  "HD": 0.3187,
+  "fails": {},
+  "tfr_coverage": 0.8826,
+  "lgc_gates": 108,
+  "lgc_at_depth0": 108,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 692,
+   "lut_input_chains": 285,
+   "output_chains": 407,
+   "m4": 692,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 5,
+   "final_side": 6,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 7886,
+    "post_shrink": 2082
+   },
+   "without_mux_chains": {
+    "pre_shrink": 30832,
+    "post_shrink": 11770
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 7.19,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c5315",
+  "status": "CORRECT",
+  "gen_s": 0.73,
+  "check_s": 8.54,
+  "key_bits": 3524,
+  "redacted": 227,
+  "hubs": 78,
+  "coverage": 0.8336,
+  "luts": 190,
+  "grid": 8,
+  "enlarge": 2,
+  "pre_bits": 13936,
+  "post_bits": 3524,
+  "route_share": 0.835,
+  "B2": 1.0,
+  "B6": 0.92,
+  "HD": 0.2085,
+  "fails": {},
+  "tfr_coverage": 0.8336,
+  "lgc_gates": 149,
+  "lgc_at_depth0": 149,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 1140,
+   "lut_input_chains": 437,
+   "output_chains": 703,
+   "m4": 1140,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 3,
+   "enlargements": 2,
+   "fabric_grew": true,
+   "initial_side": 6,
+   "final_side": 8,
+   "shortages": [
+    [
+     "pins"
+    ],
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 13936,
+    "post_shrink": 3524
+   },
+   "without_mux_chains": {
+    "pre_shrink": 54144,
+    "post_shrink": 19484
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 6.09,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "c6288",
+  "status": "CORRECT",
+  "gen_s": 0.76,
+  "check_s": 1.7,
+  "key_bits": 2364,
+  "redacted": 242,
+  "hubs": 81,
+  "coverage": 0.9305,
+  "luts": 242,
+  "grid": 6,
+  "enlarge": 0,
+  "pre_bits": 7882,
+  "post_bits": 2364,
+  "route_share": 0.704,
+  "B2": 1.0,
+  "B6": 0.98,
+  "HD": 0.3903,
+  "fails": {},
+  "tfr_coverage": 0.9305,
+  "lgc_gates": 161,
+  "lgc_at_depth0": 161,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 713,
+   "lut_input_chains": 469,
+   "output_chains": 244,
+   "m4": 713,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 6,
+   "final_side": 6,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 7882,
+    "post_shrink": 2364
+   },
+   "without_mux_chains": {
+    "pre_shrink": 30800,
+    "post_shrink": 12346
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "NO SAT PROOF; equivalent on simulation only (2048 random vectors), SAT skipped as instructed",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.0,
+   "cap_hit": false,
+   "notes": [
+    "simulation only (no SAT proof) for this circuit"
+   ]
+  }
+ },
+ {
+  "bench": "c7552",
+  "status": "CORRECT",
+  "gen_s": 1.12,
+  "check_s": 23.73,
+  "key_bits": 5736,
+  "redacted": 342,
+  "hubs": 118,
+  "coverage": 0.9704,
+  "luts": 314,
+  "grid": 9,
+  "enlarge": 2,
+  "pre_bits": 17342,
+  "post_bits": 5736,
+  "route_share": 0.821,
+  "B2": 1.0,
+  "B6": 0.905,
+  "HD": 0.2073,
+  "fails": {},
+  "tfr_coverage": 0.9704,
+  "lgc_gates": 224,
+  "lgc_at_depth0": 224,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 1589,
+   "lut_input_chains": 840,
+   "output_chains": 749,
+   "m4": 1589,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 3,
+   "enlargements": 2,
+   "fabric_grew": true,
+   "initial_side": 7,
+   "final_side": 9,
+   "shortages": [
+    [
+     "pins"
+    ],
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 17342,
+    "post_shrink": 5736
+   },
+   "without_mux_chains": {
+    "pre_shrink": 66160,
+    "post_shrink": 27982
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 19.73,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s298",
+  "status": "CORRECT",
+  "gen_s": 0.48,
+  "check_s": 0.16,
+  "key_bits": 180,
+  "redacted": 12,
+  "hubs": 5,
+  "coverage": 0.5294,
+  "luts": 10,
+  "grid": 2,
+  "enlarge": 0,
+  "pre_bits": 872,
+  "post_bits": 180,
+  "route_share": 0.8,
+  "B2": 1.0,
+  "B6": 0.9056,
+  "HD": 0.1085,
+  "fails": {},
+  "tfr_coverage": 0.5294,
+  "lgc_gates": 7,
+  "lgc_at_depth0": 7,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 51,
+   "lut_input_chains": 23,
+   "output_chains": 28,
+   "m4": 51,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 2,
+   "final_side": 2,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 872,
+    "post_shrink": 180
+   },
+   "without_mux_chains": {
+    "pre_shrink": 3392,
+    "post_shrink": 894
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.09,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s344",
+  "status": "CORRECT",
+  "gen_s": 0.44,
+  "check_s": 0.24,
+  "key_bits": 214,
+  "redacted": 16,
+  "hubs": 6,
+  "coverage": 0.7375,
+  "luts": 16,
+  "grid": 2,
+  "enlarge": 0,
+  "pre_bits": 868,
+  "post_bits": 214,
+  "route_share": 0.822,
+  "B2": 1.0,
+  "B6": 0.905,
+  "HD": 0.1802,
+  "fails": {},
+  "tfr_coverage": 0.7375,
+  "lgc_gates": 10,
+  "lgc_at_depth0": 10,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 75,
+   "lut_input_chains": 27,
+   "output_chains": 48,
+   "m4": 75,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 2,
+   "final_side": 2,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 868,
+    "post_shrink": 214
+   },
+   "without_mux_chains": {
+    "pre_shrink": 3360,
+    "post_shrink": 1264
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.13,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s386",
+  "status": "CORRECT",
+  "gen_s": 0.47,
+  "check_s": 0.21,
+  "key_bits": 292,
+  "redacted": 16,
+  "hubs": 6,
+  "coverage": 0.9057,
+  "luts": 16,
+  "grid": 3,
+  "enlarge": 1,
+  "pre_bits": 1994,
+  "post_bits": 292,
+  "route_share": 0.868,
+  "B2": 1.0,
+  "B6": 0.985,
+  "HD": 0.0612,
+  "fails": {},
+  "tfr_coverage": 0.9057,
+  "lgc_gates": 10,
+  "lgc_at_depth0": 10,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 107,
+   "lut_input_chains": 32,
+   "output_chains": 75,
+   "m4": 107,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 2,
+   "final_side": 3,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 1994,
+    "post_shrink": 292
+   },
+   "without_mux_chains": {
+    "pre_shrink": 7888,
+    "post_shrink": 1790
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.07,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s641",
+  "status": "CORRECT",
+  "gen_s": 0.52,
+  "check_s": 0.72,
+  "key_bits": 612,
+  "redacted": 38,
+  "hubs": 13,
+  "coverage": 0.9472,
+  "luts": 37,
+  "grid": 3,
+  "enlarge": 0,
+  "pre_bits": 1944,
+  "post_bits": 612,
+  "route_share": 0.811,
+  "B2": 1.0,
+  "B6": 0.995,
+  "HD": 0.2211,
+  "fails": {},
+  "tfr_coverage": 0.9472,
+  "lgc_gates": 25,
+  "lgc_at_depth0": 25,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 163,
+   "lut_input_chains": 86,
+   "output_chains": 77,
+   "m4": 163,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 3,
+   "final_side": 3,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 1944,
+    "post_shrink": 612
+   },
+   "without_mux_chains": {
+    "pre_shrink": 7488,
+    "post_shrink": 2894
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.45,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s1196",
+  "status": "CORRECT",
+  "gen_s": 0.46,
+  "check_s": 1.63,
+  "key_bits": 758,
+  "redacted": 53,
+  "hubs": 18,
+  "coverage": 0.8412,
+  "luts": 52,
+  "grid": 4,
+  "enlarge": 1,
+  "pre_bits": 3502,
+  "post_bits": 758,
+  "route_share": 0.791,
+  "B2": 1.0,
+  "B6": 0.945,
+  "HD": 0.1386,
+  "fails": {},
+  "tfr_coverage": 0.8412,
+  "lgc_gates": 35,
+  "lgc_at_depth0": 35,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 224,
+   "lut_input_chains": 115,
+   "output_chains": 109,
+   "m4": 224,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 3,
+   "final_side": 4,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 3502,
+    "post_shrink": 758
+   },
+   "without_mux_chains": {
+    "pre_shrink": 13680,
+    "post_shrink": 3894
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 1.27,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s1238",
+  "status": "CORRECT",
+  "gen_s": 0.59,
+  "check_s": 2.0,
+  "key_bits": 770,
+  "redacted": 51,
+  "hubs": 18,
+  "coverage": 0.8799,
+  "luts": 50,
+  "grid": 4,
+  "enlarge": 1,
+  "pre_bits": 3510,
+  "post_bits": 770,
+  "route_share": 0.803,
+  "B2": 1.0,
+  "B6": 0.9,
+  "HD": 0.1475,
+  "fails": {},
+  "tfr_coverage": 0.8799,
+  "lgc_gates": 33,
+  "lgc_at_depth0": 33,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 233,
+   "lut_input_chains": 113,
+   "output_chains": 120,
+   "m4": 233,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 3,
+   "final_side": 4,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 3510,
+    "post_shrink": 770
+   },
+   "without_mux_chains": {
+    "pre_shrink": 13744,
+    "post_shrink": 4032
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 1.61,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s1423",
+  "status": "CORRECT",
+  "gen_s": 0.49,
+  "check_s": 1.24,
+  "key_bits": 818,
+  "redacted": 66,
+  "hubs": 23,
+  "coverage": 0.9026,
+  "luts": 53,
+  "grid": 4,
+  "enlarge": 1,
+  "pre_bits": 3460,
+  "post_bits": 818,
+  "route_share": 0.798,
+  "B2": 1.0,
+  "B6": 0.945,
+  "HD": 0.2746,
+  "fails": {},
+  "tfr_coverage": 0.9026,
+  "lgc_gates": 43,
+  "lgc_at_depth0": 43,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 255,
+   "lut_input_chains": 115,
+   "output_chains": 140,
+   "m4": 255,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 3,
+   "final_side": 4,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 3460,
+    "post_shrink": 818
+   },
+   "without_mux_chains": {
+    "pre_shrink": 13344,
+    "post_shrink": 4388
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 0.79,
+   "cap_hit": false,
+   "notes": []
+  }
+ },
+ {
+  "bench": "s5378",
+  "status": "CORRECT",
+  "gen_s": 0.83,
+  "check_s": 16.94,
+  "key_bits": 4058,
+  "redacted": 278,
+  "hubs": 94,
+  "coverage": 0.8237,
+  "luts": 261,
+  "grid": 7,
+  "enlarge": 1,
+  "pre_bits": 10194,
+  "post_bits": 4058,
+  "route_share": 0.781,
+  "B2": 1.0,
+  "B6": 0.795,
+  "HD": 0.1836,
+  "fails": {},
+  "tfr_coverage": 0.8237,
+  "lgc_gates": 184,
+  "lgc_at_depth0": 184,
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 1024,
+   "lut_input_chains": 677,
+   "output_chains": 347,
+   "m4": 1024,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 2,
+   "enlargements": 1,
+   "fabric_grew": true,
+   "initial_side": 6,
+   "final_side": 7,
+   "shortages": [
+    [
+     "pins"
+    ]
+   ]
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 10194,
+    "post_shrink": 4058
+   },
+   "without_mux_chains": {
+    "pre_shrink": 37648,
+    "post_shrink": 18394
+   },
+   "emitted": "with_mux_chains"
+  },
+  "fallbacks": [],
+  "B1_proof": "UNSAT (equivalent) via global SAT miter",
+  "sat": {
+   "cap_s": 300.0,
+   "used_s": 14.36,
+   "cap_hit": false,
+   "notes": []
+  }
+ }
+]

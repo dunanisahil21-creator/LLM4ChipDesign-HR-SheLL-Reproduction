@@ -1,0 +1,51 @@
+{
+  "paper": "SheLL: Shrinking eFPGA Fabrics for Logic Locking (Kamali, Azar, Farahmandi, Tehranipoor), DATE 2023, doi:10.23919/DATE56975.2023.10137211",
+  "source": "full published PDF attached by the user (replaces the summary-based 02_concepts.json)",
+  "concepts": [
+    {"id": "C1", "name": "Connectivity graph", "description": "Flattened design converted to a connectivity graph (FIRRTL in the paper); controllable and observable nodes are part of it.", "paper_ref": "Sec. IV step 1", "code_check": "graph built from the parsed netlist with PI, PO and DFF boundary nodes"},
+    {"id": "C2", "name": "Eq. 1 score over six attributes", "description": "iDgC (inlet degree), oDgC (outlet degree), ClsC (closeness to observable/controllable nodes through shortest paths), BtwC (occurrence on shortest paths between observable/controllable nodes), EigC (neighbouring node gate type), LUTR (LUT need from an offline database). score = a*iDgC + b*oDgC + g*ClsC + l*BtwC + x*EigC + s*LUTR. An 'h' coefficient prefers high values, 'l' prefers low values. SheLL uses c5 = {h,h,l,l,h,l}.", "paper_ref": "Table II, Eq. 1, Sec. V (Table VI text)", "code_check": "six attributes, objective vector, presets c1..c5"},
+    {"id": "C3", "name": "Sub-circuit selection for the selected fabric", "description": "Rules (i)-(iv): high in/out degree nodes first; coverage of at least 50% of design nodes through indirect connection with low ClsC/BtwC; estimated LUT sum fits the fabric (aim 1: highest utilization, so the budget is filled); a small generic LGC part (high EigC) per hub. The result is mostly ROUTE.", "paper_ref": "Sec. IV step 3, Sec. I aims (1)-(2)", "code_check": "budget filled in score order; coverage >= 0.5 enforced as a lower bound"},
+    {"id": "C4", "name": "ROUTE / LGC decoupling", "description": "LGC = gates, ROUTE = wires and switches between gates and between I/O and gates; the selected sub-circuit is split into two detached sub-circuits.", "paper_ref": "Sec. IV step 4, footnote 2", "code_check": "separate ROUTE connection list and LGC gate list; ROUTE share reported"},
+    {"id": "C5", "name": "Dual mapping", "description": "LGC to LUTs in CLBs (LUT-based synthesis, tree of MUXes); ROUTE to MUX chains (custom M2/M4 cells), not to LUTs.", "paper_ref": "Sec. IV step 5, Table I", "code_check": "LUT = MUX2 tree over 2^k cfg bits; each routed connection = cascade of M4/M2 cells"},
+    {"id": "C6", "name": "Generate, fit check, expand", "description": "Fabric sized from estimated resources (Fig. 2: estimated LUTs / tile capacity, square grid); if the mapping does not fit, the short resource type is identified and the fabric is enlarged, then mapping repeats.", "paper_ref": "Sec. IV steps 6-7, footnote 5, Fig. 2", "code_check": "fit loop with per-iteration shortage type"},
+    {"id": "C7", "name": "Bitstream as key", "description": "Correct bitstream restores function; attack succeeds only if the correct bitstream is restored.", "paper_ref": "Sec. II-B", "code_check": "cfg_* primary inputs, correct_key in key.json"},
+    {"id": "C8", "name": "Shrinking", "description": "After a successful mapping, MUX chains, LUTs and FFs not used by the bitstream are physically removed, to cut overhead and deny pre-processing (e.g., removal of combinational stateful cycles).", "paper_ref": "Sec. IV step 8", "code_check": "bitstream and cell counts before/after; no dangling configurable resources after shrink"},
+    {"id": "C9", "name": "Evaluation", "description": "Cyclic reduction + SAT attack (48 h); normalized A/P/D against no-strategy and filtering baselines; objective sweep c1..c5; LGC/ROUTE depth 0/1/2.", "paper_ref": "Sec. V, Tables IV-VII", "code_check": "SAT attack and sweep scripts"},
+    {"id": "C10", "name": "MUX chains beat CLB-mapped routing", "description": "Mapping ROUTE onto MUX chains needs far fewer resources than mapping it onto CLB LUTs as OpenFPGA does (Table I: 1650 M2 vs 185 M4 + 63 M2).", "paper_ref": "Sec. III (iii), Sec. IV, Table I", "code_check": "bitstream reported with and without MUX chains; LUT-routed variant available"},
+    {"id": "C11", "name": "LGC directly on the ROUTE, against removal", "description": "Each hub carries a small LGC part directly connected to it (depth 0), so the fabric is not a plain crossbar that an attacker could swap in, and the tile dependency stays low.", "paper_ref": "Sec. IV (Fig. 3 text), Table VII", "code_check": "every LGC cell at distance 1 from a hub when lgc_depth = 0"}
+  ],
+  "parameters": {
+    "K": {"value": 4, "paper": "Fig. 2 example (OpenFPGA N8K4); SheLL's own K not given"},
+    "N": {"value": 8, "paper": "Fig. 2: 'Fabric is based on Tiles with N=8'"},
+    "coverage": {"value": 0.5, "paper": "rule (ii): >= 50% node coverage"},
+    "objectives": {"value": "c5 = {h,h,l,l,h,l}", "paper": "Table VI"},
+    "coefficient_magnitudes": {"value": [1, 1, 1, 1, 1, 1], "paper": "not given"},
+    "mux_cells": {"value": ["M2", "M4"], "paper": "Table I"},
+    "route_width": {"value": 4, "paper": "not given"},
+    "out_width": {"value": 4, "paper": "not given"},
+    "lgc_depth": {"value": 0, "paper": "Table VII: SheLL = direct (depth 0)"},
+    "sat_timeout": {"value": "300 s (paper: 48 h)", "paper": "48 h"}
+  },
+  "benchmarks_in_paper": ["PicoSoC (size-optimized RISC-V CPU, 12 modules)", "AES (11 modules)", "FIR (7 modules)", "SPMV (16 modules)", "DLA-like accelerator (4 modules)"],
+  "ambiguities": [
+    {"id": "A1", "issue": "RTL/FIRRTL graph vs gate-level BENCH.", "assumption": "Gate-level graph; DFF outputs are pseudo-PIs and DFF inputs pseudo-POs (full scan, Sec. II-B)."},
+    {"id": "A2", "issue": "Coefficient magnitudes not given.", "assumption": "Min-max normalize; 'h' adds w*x, 'l' adds w*(1-x); w = 1."},
+    {"id": "A3", "issue": "Meaning of h/l for LUTR.", "assumption": "Resolved by Sec. V: 'h' prefers high values; c5 has LUTR = l."},
+    {"id": "A4", "issue": "Closeness/betweenness formulas.", "assumption": "ClsC = reachable I/O count / sum of shortest-path distances to them; BtwC = betweenness restricted to PI->PO shortest paths."},
+    {"id": "A5", "issue": "'Cover (indirect connection) >= 50% of nodes' not formalized.", "assumption": "Coverage = share of gates in the selection or its transitive fan-in/fan-out."},
+    {"id": "A6", "issue": "MUX-chain and CFF internals not described.", "assumption": "Cascade: first M4 over 4 candidates, then M4 (previous + 3) or M2 (previous + 1). CFF storage = cfg primary inputs (assignment contract)."},
+    {"id": "A7", "issue": "Candidates per routed connection not given.", "assumption": "4 per LUT pin and per output branch; decoys are lower-level signals (keeps the fabric non-cyclical, aim 3), taken first from signals already on the fabric, then from other lower-level signals, which become extra fabric pins."},
+    {"id": "A8", "issue": "ROUTE in a flat gate netlist.", "assumption": "Every connection touching the selection: fabric input to LUT pin, LUT to LUT, and each fan-out branch to a sink outside (crossbar-like)."},
+    {"id": "A9", "issue": "SheLL's own K/N.", "assumption": "K = 4, N = 8."},
+    {"id": "A10", "issue": "Shrink granularity.", "assumption": "Remove unmapped LUTs, unused output tracks and unused LUT pins; keep decoys in used chains."},
+    {"id": "A11", "issue": "FFs inside the fabric.", "assumption": "DFFs stay outside; only combinational logic is redacted."},
+    {"id": "A12", "issue": "Custom-cell die-size iteration (footnote 3).", "assumption": "Not reproduced (physical design)."},
+    {"id": "A13", "issue": "48 h SAT attack.", "assumption": "Own SAT attack, 300 s timeout; fabric is acyclic so cyclic reduction is a no-op."},
+    {"id": "A14", "issue": "Genus/Innovus A/P/D.", "assumption": "GE area (with one storage cell per cfg bit), logic depth, toggle-based power proxy."},
+    {"id": "A15", "issue": "EigC 'neighboring node type'.", "assumption": "Eigenvector centrality with edge weight = propagation weight of the consuming gate: 1 for XOR/XNOR/NOT/BUFF, 2^-(f-1) for AND/NAND/OR/NOR of fan-in f."},
+    {"id": "A16", "issue": "Benchmarks are RTL.", "assumption": "ISCAS-85/89 BENCH."},
+    {"id": "A17", "issue": "Size of 'the selected eFPGA fabric'.", "assumption": "LUT budget = 10% of gate count (min 4); selection fills it (aim 1)."},
+    {"id": "A18", "issue": "Fabric I/O capacity.", "assumption": "16 connections per tile (fabric embedded inside the ASIC); perimeter model available as an option."},
+    {"id": "A19", "issue": "What 'without MUX chains' means at gate level.", "assumption": "Each routed connection implemented by CLB LUTs acting as configurable selectors (a LUT4 selects 1 of 4 inputs with 16 bits; wider sets use a LUT tree), as OpenFPGA does when it maps ROUTE onto CLBs."}
+  ]
+}

@@ -1,0 +1,209 @@
+# Step 2: BCSRP checklist for SheLL (LLM-A, with the SheLL paper and the LockForge paper)
+#
+# Prompt 3 (as sent):
+#   Generate the YAML file for the BCSRP checklist for this hardware IP redaction scheme.
+#   B = behavioural checks (share passed), C = paper concepts realized in code (share),
+#   S = structural components present (1 - mismatches/total), R = reproducibility
+#   (1.0 clean run, 0.5 minor tweaks, 0.0 failure), P = sum of penalty severities.
+#   Score = max{1, round(10*(0.4B + 0.3C + 0.2S + 0.1R)) - P}
+#   Rules:
+#   - C_requirements must cover every crucial concept you extracted (C1..C9).
+#   - Include B1 (correct bitstream == golden) and B2 (wrong bitstreams corrupt outputs),
+#     which I check by running the code, then scheme-specific behaviour checks.
+#   - Every S item needs a concrete, code-checkable `check`.
+#   - P penalties must capture omissions that would make the code NOT this paper's scheme
+#     (severity 3), broken wiring of a core mechanism (2), and parameter/budget mismatches (1).
+#   Items are TRUE/FALSE, cite the paper, and the list may only grow.
+#
+# Score formula (LockForge, Eq. 1):
+#   Score = max{1, round(10 * (0.4*B + 0.3*C + 0.2*S + 0.1*R)) - P}
+# Acceptance (conjunctive): Score >= 8 AND T/F >= 8/10 AND every local run passes.
+#
+# This list is append-only. Items added during refinement are marked with `added_in_round`.
+
+scheme: "SheLL: Shrinking eFPGA Fabrics for Logic Locking (Kamali et al., DATE 2023)"
+implementation: shell_redact.py
+cli: "python shell_redact.py --in <golden.bench> --out <redacted.bench> --key-out <key.json> --seed <int> [--<param> <value> ...]"
+
+weights: {B: 0.4, C: 0.3, S: 0.2, R: 0.1}
+
+B_requirements:
+  - id: B1
+    requirement: "With the correct bitstream from key.json, the redacted netlist is functionally equivalent to the golden netlist (all POs and all DFF next-state functions)."
+    check: "tools/check.py: SAT miter with cfg_* fixed to correct_key returns UNSAT; random simulation shows 0 mismatches."
+    paper_ref: "Threat model: the bitstream recovers the correct functionality"
+  - id: B2
+    requirement: "Wrong bitstreams corrupt the outputs: at least 90% of random wrong bitstreams produce an output mismatch on random patterns."
+    check: "tools/check.py: corruption rate over sampled wrong keys >= 0.90"
+    paper_ref: "Sec. I and III: the bitstream serves as the secret"
+  - id: B3
+    requirement: "The redacted netlist has no combinational cycle."
+    check: "topological sort of the combinational part succeeds"
+    paper_ref: "Sec. II: cyclic structures are detectable and removable by an attacker; Sec. III step 8"
+  - id: B4
+    requirement: "Every configuration bit is a new primary input named cfg_<i>; the number of cfg inputs equals key_bits and len(bitstream) in key.json."
+    check: "count INPUT(cfg_*) == key.json.key_bits == len(key.json.bitstream)"
+    paper_ref: "Assignment contract; Sec. III (bitstream is the key)"
+  - id: B5
+    requirement: "Original PIs, POs and DFF names are preserved, so the golden and redacted netlists can be compared port by port."
+    check: "set(golden PIs) subset of redacted PIs; POs equal; DFF output names equal"
+    paper_ref: "Redaction keeps the rest of the design unchanged"
+  - id: B6
+    requirement: "Single-bit flips of the correct bitstream corrupt the outputs for most bits (report the share; don't-care bits are allowed)."
+    check: "tools/check.py: flip each cfg bit (or a sample of 200) and report the corrupting share"
+    paper_ref: "Bitstream as key; LUT contents and routing selects both matter"
+
+  - id: B7
+    added_in_round: 6
+    requirement: "Default runs use no fallback: key.json.summary.fallbacks is an empty list (no degree-centrality fallback, no coverage-driven budget overrun, no chain shorter than requested, no single-candidate wire)."
+    check: "len(key.json.summary.fallbacks) == 0"
+    paper_ref: "LockForge refinement: silent fallbacks hide non-faithful behaviour"
+
+C_requirements:
+  - id: C1
+    requirement: "A connectivity graph of the design with controllable (PI, DFF Q) and observable (PO, DFF D) nodes is built and used for selection."
+    paper_ref: "Sec. III step 1"
+  - id: C2
+    requirement: "All six attributes iDgC, oDgC, ClsC, BtwC, EigC, LUTR are computed per node and combined by Eq. 1 with a high/low objective vector; default c5 = {h,h,l,l,h,l}; c1..c5 selectable."
+    paper_ref: "Eq. 1, Table II, Table VI"
+  - id: C3
+    requirement: "Selection is route-oriented: hubs are taken in score order, a small high-EigC LGC part directly adjacent to each hub is added (lgc_depth 0 default), the estimated LUT need respects the fabric budget, and selection stops once coverage through indirect connections reaches at least 50%."
+    paper_ref: "Sec. III step 3, Table VII"
+    clarified_by: C3b   # added after reading the full PDF; the requirement text above is unchanged
+  - id: C4
+    requirement: "ROUTE (connections) and LGC (gate functions) of the selected sub-circuit are decoupled and handled by separate mapping steps; the ROUTE share of the selection is reported and is the majority."
+    paper_ref: "Sec. III step 4, footnote 2, conclusion"
+  - id: C5
+    requirement: "LGC is mapped to K-input LUTs implemented as MUX trees over 2^K configuration bits; ROUTE is mapped to MUX chains of M2/M4 cells whose selects are configuration bits."
+    paper_ref: "Sec. III step 5, Table I"
+  - id: C6
+    requirement: "The fabric is sized from estimated LUT and pin needs (N LUTs per tile, square grid), the mapping is checked for fit, and the fabric is enlarged and remapped on failure."
+    paper_ref: "Sec. III steps 6-7, Fig. 2"
+  - id: C7
+    requirement: "The correct bitstream (LUT truth tables + MUX-chain selects) is generated from the mapping and written to key.json as correct_key."
+    paper_ref: "Threat model"
+  - id: C8
+    requirement: "Shrinking removes unused LUTs, unused MUX chains/tracks and unused LUT pins based on the bitstream, after mapping; bitstream size and cell counts are reported before and after shrinking."
+    paper_ref: "Sec. III step 8"
+  - id: C9
+    requirement: "An oracle-guided SAT attack is run on the redacted netlist, and overhead (area, delay, power proxies) is reported normalized to the golden netlist, including comparisons without SheLL's strategy."
+    paper_ref: "Sec. IV, Tables IV-VII"
+
+  - id: C3b
+    added_in_round: 6
+    requirement: "Selection fills the LUT budget of the selected fabric in score order (aim 1: highest utilization; rule iii) and treats 50% coverage as a lower bound that must hold when selection ends."
+    paper_ref: "Sec. I aims (1)-(2); Sec. IV step 3 rules (ii)-(iii)"
+  - id: C10
+    added_in_round: 6
+    requirement: "EigC is type-aware: neighbouring gate types weight the eigenvector centrality so that masking gates (AND/OR family) lower it, as in Table II ('neighboring node(s) type') and the c3 legend ('masking gate type [and/or]')."
+    paper_ref: "Table II, Table VI legend"
+  - id: C11
+    added_in_round: 6
+    requirement: "Each hub carries an LGC part directly connected to it (depth 0 by default), so the fabric is not a plain crossbar (removal attack) and LGC sits next to the ROUTE."
+    paper_ref: "Sec. IV (Fig. 3 discussion), Table VII"
+  - id: C12
+    added_in_round: 6
+    requirement: "The benefit of MUX chains over CLB-mapped routing is quantified: the bitstream is reported both with MUX chains and with ROUTE mapped onto LUT selectors, and a LUT-routed fabric can be generated (--route-impl lut)."
+    paper_ref: "Sec. III (iii), Table I"
+  - id: C13
+    added_in_round: 6
+    requirement: "Fit loop sizes the fabric from the LUT estimate first (Fig. 2) and, when the mapping does not fit, identifies the short resource (LUTs or pins) and enlarges the fabric (footnote 5)."
+    paper_ref: "Sec. IV steps 6-7, Fig. 2, footnote 5"
+
+S_requirements:
+  - id: S1
+    requirement: "Each LUT of size k is a MUX2 tree with exactly 2^k - 1 MUX2 cells whose leaves are cfg_* inputs and whose selects are the LUT input pins."
+    check: "count MUX cells per LUT in the netlist and compare with key.json lut list"
+  - id: S2
+    requirement: "Each M4 cell is three MUX2 cells sharing two cfg select bits; each M2 cell is one MUX2 with one cfg select bit."
+    check: "per chain in key.json: n_m4*2 + n_m2 select bits, all cfg_*"
+  - id: S3
+    requirement: "Every LUT input pin is driven by a MUX chain whose candidate count equals route_width (or all legal sources if fewer)."
+    check: "key.json chain records: kind=lut_in, len(candidates) == min(route_width, legal)"
+  - id: S4
+    requirement: "Every connection from the fabric to a sink outside it (gate input, PO, DFF D) is driven by its own output MUX chain with out_width candidates."
+    check: "key.json chain records: kind=out, one per external branch"
+  - id: S5
+    requirement: "Chain candidates are only fabric inputs or outputs of LUTs earlier in topological order, so the fabric is acyclic by construction."
+    check: "for every chain, candidate LUT index < owner LUT index"
+  - id: S6
+    requirement: "No gate of the selected sub-circuit remains in the redacted netlist; gates outside it are unchanged."
+    check: "set difference of gate definitions"
+  - id: S7
+    requirement: "Fabric dimensions (grid side, tiles, LUT capacity, pin capacity) and the number of enlargements are recorded in key.json."
+    check: "key.json.fabric fields present"
+  - id: S8
+    requirement: "bitstream_stats in key.json lists bitstream size and LUT/M2/M4 counts before shrinking and after shrinking."
+    check: "key.json.bitstream_stats.pre_shrink and .post_shrink present"
+
+  - id: S9
+    added_in_round: 2
+    requirement: "The selection meets the coverage target (key.json.selection.coverage >= params.coverage); if the soft LUT budget had to be exceeded to get there, budget_exceeded is true."
+    check: "key.json.selection.coverage >= key.json.params.coverage and coverage_met is true"
+
+  - id: S10
+    added_in_round: 6
+    requirement: "With lgc_depth 0, every LGC cell is at graph distance 1 from some hub; key.json.summary.lgc_at_depth0 equals the number of LGC cells."
+    check: "summary.lgc_at_depth0 == summary.lgc_gates"
+  - id: S11
+    added_in_round: 6
+    requirement: "key.json.summary.bitstream holds a 2x2 table (with / without MUX chains, before / after shrinking); with_mux_chains.post_shrink equals key_bits and every post-shrink value is <= its pre-shrink value."
+    check: "table present and consistent"
+  - id: S12
+    added_in_round: 6
+    requirement: "fit_log has one entry per iteration with the shortage type; only the last entry fits; enlargements == len(fit_log) - 1."
+    check: "fit_log consistency"
+  - id: S13
+    added_in_round: 6
+    requirement: "MUX-chain counts in key.json.summary.mux_chains (chains, M4, M2) equal the counts derived from the chain records."
+    check: "recount from key.json chains"
+
+R_requirements:
+  - id: R1
+    requirement: "A clean run with a fixed seed produces byte-identical outputs on a rerun."
+  - id: R2
+    requirement: "The CLI is exactly: --in, --out, --key-out, --seed plus optional parameters; exit code 0 on success."
+  - id: R3
+    requirement: "The full experiment script and the test suite run end to end from a fresh clone with only Python, networkx and python-sat."
+
+  - id: R4
+    added_in_round: 6
+    requirement: "SAT proofs in the checker are capped at 300 s per circuit; any circuit that hits the cap is logged with the method used instead (c6288 is checked by simulation only, as instructed)."
+
+P_penalties:
+  - id: P1
+    severity: 3
+    penalty: "Random XOR/XNOR key gates or random LUT insertion are used instead of an eFPGA-style fabric of LUTs and MUX chains."
+  - id: P2
+    severity: 3
+    penalty: "No Eq. 1 scoring: the sub-circuit is chosen randomly or by a single metric."
+  - id: P3
+    severity: 3
+    penalty: "No shrinking step, or shrinking that removes decoy candidates from used chains (which exposes the true routing)."
+  - id: P4
+    severity: 2
+    penalty: "ROUTE is not mapped to MUX chains (connections stay as plain wires), or LGC is not mapped to LUTs."
+  - id: P5
+    severity: 2
+    penalty: "The coverage rule (>= 50% through indirect connections) is missing or never checked."
+  - id: P6
+    severity: 2
+    penalty: "A combinational loop is introduced, or the fit/enlarge loop is missing."
+  - id: P7
+    severity: 1
+    penalty: "Objective vector differs from c5 by default, or K/N/coverage defaults differ from the stated parameters."
+  - id: P8
+    severity: 1
+    penalty: "bitstream_stats or fabric statistics are missing or inconsistent with the netlist."
+  - id: P9
+    severity: 2
+    added_in_round: 6
+    penalty: "EigC ignores gate types (plain eigenvector centrality) while the code claims Table II."
+  - id: P10
+    severity: 2
+    added_in_round: 6
+    penalty: "A fallback is used without being recorded in summary.fallbacks."
+  - id: P11
+    severity: 1
+    added_in_round: 6
+    penalty: "Fabric utilization or the fit-loop iterations are not reported."

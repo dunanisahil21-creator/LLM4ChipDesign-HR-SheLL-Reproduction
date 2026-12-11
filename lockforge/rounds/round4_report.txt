@@ -1,0 +1,13 @@
+- s27.bench: CORRECT (0.63s gen, 0.01s check) key_bits=42 cov=0.9 luts=4 bits 244->42 B2=1.0 B6=1.0 HD=0.2651
+- c17.bench: CORRECT (0.43s gen, 0.01s check) key_bits=34 cov=0.8333 luts=3 bits 248->34 B2=1.0 B6=0.9412 HD=0.4296
+- c432.bench: CORRECT (0.42s gen, 0.24s check) key_bits=314 cov=0.9875 luts=16 bits 842->314 B2=1.0 B6=0.975 HD=0.3915
+- c499.bench: CORRECT (0.44s gen, 1.01s check) key_bits=432 cov=0.9901 luts=16 bits 3266->432 B2=1.0 B6=0.9 HD=0.0193
+- c880.bench: CORRECT (0.28s gen, 0.83s check) key_bits=582 cov=0.6945 luts=35 bits 3240->582 B2=1.0 B6=0.95 HD=0.1135
+- c1355.bench: CORRECT (0.44s gen, 2.35s check) key_bits=916 cov=1.0 luts=51 bits 7172->916 B2=1.0 B6=0.895 HD=0.2936
+- c1908.bench: CORRECT (0.47s gen, 2.37s check) key_bits=1444 cov=0.7307 luts=87 bits 3276->1444 B2=1.0 B6=0.965 HD=0.3484
+- c2670.bench: CORRECT (0.39s gen, 5.44s check) key_bits=2072 cov=0.7804 luts=118 bits 23664->2072 B2=1.0 B6=0.88 HD=0.1043
+- c3540.bench: CORRECT (0.56s gen, 12.59s check) key_bits=2250 cov=0.8706 luts=155 bits 44006->2250 B2=1.0 B6=0.905 HD=0.3331
+- c5315.bench: CORRECT (0.55s gen, 5.97s check) key_bits=4094 cov=0.8435 luts=222 bits 198314->4094 B2=1.0 B6=0.955 HD=0.2392
+
+[exited with code 144]
+- c6288.bench: checker did not finish within 8.5 min (global SAT miter on the 16x16 multiplier); run stopped by hand

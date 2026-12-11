@@ -1,0 +1,737 @@
+[
+ {
+  "trend": "Table VI: c4 (high LUTR) vs c5",
+  "expected": "c4 > c5 (lower is better)",
+  "paper": "c4 worse on 5/5",
+  "per_metric": {
+   "area": {
+    "agree": 3,
+    "reversed": 1,
+    "tie": 3,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 1.155,
+     "c2670": -0.539,
+     "c3540": 0.429,
+     "c432": 0.569,
+     "c880": 0.0,
+     "s1238": 0.0,
+     "s641": 0.0
+    }
+   },
+   "power": {
+    "agree": 0,
+    "reversed": 4,
+    "tie": 3,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -0.062,
+     "c2670": -0.0297,
+     "c3540": -0.2323,
+     "c432": -0.1397,
+     "c880": 0.0,
+     "s1238": 0.0,
+     "s641": 0.0
+    }
+   },
+   "delay": {
+    "agree": 3,
+    "reversed": 1,
+    "tie": 3,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.175,
+     "c2670": 0.2503,
+     "c3540": -0.2553,
+     "c432": 0.1967,
+     "c880": 0.0,
+     "s1238": 0.0,
+     "s641": 0.0
+    }
+   }
+  },
+  "verdict": "partly reversed"
+ },
+ {
+  "trend": "Table VI: c1 (low degree) vs c5",
+  "expected": "c1 > c5 (lower is better)",
+  "paper": "c1 worse on 5/5",
+  "per_metric": {
+   "area": {
+    "agree": 0,
+    "reversed": 7,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -7.375,
+     "c2670": -5.886,
+     "c3540": -4.996,
+     "c432": -3.773,
+     "c880": -4.369,
+     "s1238": -2.954,
+     "s641": -7.841
+    }
+   },
+   "power": {
+    "agree": 0,
+    "reversed": 7,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -0.7177,
+     "c2670": -0.8073,
+     "c3540": -0.8067,
+     "c432": -0.6597,
+     "c880": -0.519,
+     "s1238": -0.496,
+     "s641": -1.2517
+    }
+   },
+   "delay": {
+    "agree": 2,
+    "reversed": 5,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": 0.0833,
+     "c2670": 0.104,
+     "c3540": -0.2913,
+     "c432": -0.9213,
+     "c880": -0.2083,
+     "s1238": -0.4853,
+     "s641": -0.5587
+    }
+   }
+  },
+  "verdict": "REVERSED"
+ },
+ {
+  "trend": "Table VI: c2 (high closeness/betweenness) vs c5",
+  "expected": "c2 > c5 (lower is better)",
+  "paper": "c2 worse or equal on 5/5",
+  "per_metric": {
+   "area": {
+    "agree": 2,
+    "reversed": 4,
+    "tie": 1,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -0.738,
+     "c2670": -0.711,
+     "c3540": -0.004,
+     "c432": 1.211,
+     "c880": 0.115,
+     "s1238": -0.123,
+     "s641": -3.331
+    }
+   },
+   "power": {
+    "agree": 3,
+    "reversed": 3,
+    "tie": 1,
+    "n": 7,
+    "verdict": "mixed",
+    "difference_worse_minus_better": {
+     "c1908": 0.0007,
+     "c2670": -0.0733,
+     "c3540": 0.0883,
+     "c432": 0.1,
+     "c880": -0.0933,
+     "s1238": 0.135,
+     "s641": -0.4757
+    }
+   },
+   "delay": {
+    "agree": 6,
+    "reversed": 1,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.1667,
+     "c2670": 0.1457,
+     "c3540": 0.2837,
+     "c432": -0.3527,
+     "c880": 0.2083,
+     "s1238": 0.4843,
+     "s641": 0.3513
+    }
+   }
+  },
+  "verdict": "partly reversed"
+ },
+ {
+  "trend": "Table VI: c3 (low eigen) vs c5",
+  "expected": "c3 > c5 (lower is better)",
+  "paper": "near tie: c5 lower on 3/5, c3 lower on 2/5 (by 0.01)",
+  "per_metric": {
+   "area": {
+    "agree": 5,
+    "reversed": 1,
+    "tie": 1,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.64,
+     "c2670": 0.183,
+     "c3540": 0.351,
+     "c432": -0.047,
+     "c880": 1.163,
+     "s1238": -0.915,
+     "s641": 0.086
+    }
+   },
+   "power": {
+    "agree": 3,
+    "reversed": 2,
+    "tie": 2,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.0037,
+     "c2670": 0.0227,
+     "c3540": 0.0057,
+     "c432": 0.0457,
+     "c880": 0.2257,
+     "s1238": -0.6197,
+     "s641": -0.0717
+    }
+   },
+   "delay": {
+    "agree": 5,
+    "reversed": 2,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.4,
+     "c2670": -0.2087,
+     "c3540": 0.021,
+     "c432": -0.823,
+     "c880": 0.2777,
+     "s1238": 0.1513,
+     "s641": 0.0403
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Table VI: rank of c5 by area (1 = lowest)",
+  "paper": "c5 rank 1 on 3/5, rank 2 on 2/5",
+  "ours": {
+   "c1908": 3,
+   "c2670": 4,
+   "c3540": 3,
+   "c432": 3,
+   "c880": 3,
+   "s1238": 5,
+   "s641": 4
+  },
+  "order": {
+   "c1908": [
+    "c1",
+    "c2",
+    "c5",
+    "c3",
+    "c4"
+   ],
+   "c2670": [
+    "c1",
+    "c2",
+    "c4",
+    "c5",
+    "c3"
+   ],
+   "c3540": [
+    "c1",
+    "c2",
+    "c5",
+    "c3",
+    "c4"
+   ],
+   "c432": [
+    "c1",
+    "c3",
+    "c5",
+    "c4",
+    "c2"
+   ],
+   "c880": [
+    "c1",
+    "c4",
+    "c5",
+    "c2",
+    "c3"
+   ],
+   "s1238": [
+    "c1",
+    "c3",
+    "c2",
+    "c4",
+    "c5"
+   ],
+   "s641": [
+    "c1",
+    "c2",
+    "c4",
+    "c5",
+    "c3"
+   ]
+  }
+ },
+ {
+  "trend": "Table VII: depth 1 vs depth 0",
+  "expected": "depth1 > depth0 (lower is better)",
+  "paper": "depth 1 worse on 3/3",
+  "per_metric": {
+   "area": {
+    "agree": 5,
+    "reversed": 2,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.733,
+     "c2670": 0.767,
+     "c3540": 0.982,
+     "c432": -0.466,
+     "c880": 1.021,
+     "s1238": 0.377,
+     "s641": -0.938
+    }
+   },
+   "power": {
+    "agree": 6,
+    "reversed": 1,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.416,
+     "c2670": 0.059,
+     "c3540": 0.274,
+     "c432": 0.0987,
+     "c880": 0.2087,
+     "s1238": 0.226,
+     "s641": -0.3003
+    }
+   },
+   "delay": {
+    "agree": 3,
+    "reversed": 4,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": 0.5917,
+     "c2670": 0.2397,
+     "c3540": 0.0993,
+     "c432": -0.333,
+     "c880": -0.1113,
+     "s1238": -0.182,
+     "s641": -0.248
+    }
+   }
+  },
+  "verdict": "partly reversed"
+ },
+ {
+  "trend": "Table VII: depth 2 vs depth 0",
+  "expected": "depth2 > depth0 (lower is better)",
+  "paper": "depth 2 worse on 3/3",
+  "per_metric": {
+   "area": {
+    "agree": 2,
+    "reversed": 4,
+    "tie": 1,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -0.307,
+     "c2670": -0.53,
+     "c3540": 0.017,
+     "c432": -0.28,
+     "c880": 0.948,
+     "s1238": 0.609,
+     "s641": -0.879
+    }
+   },
+   "power": {
+    "agree": 6,
+    "reversed": 1,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.2757,
+     "c2670": 0.0147,
+     "c3540": 0.115,
+     "c432": 0.102,
+     "c880": 0.146,
+     "s1238": 0.2823,
+     "s641": -0.2707
+    }
+   },
+   "delay": {
+    "agree": 3,
+    "reversed": 4,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": 0.2917,
+     "c2670": 0.073,
+     "c3540": -0.1563,
+     "c432": -0.2153,
+     "c880": 0.0557,
+     "s1238": -0.2427,
+     "s641": -0.1893
+    }
+   }
+  },
+  "verdict": "partly reversed"
+ },
+ {
+  "trend": "Table VII mechanism: fabric pins, depth 1 vs depth 0",
+  "expected": "depth1 > depth0 (lower is better)",
+  "paper": "'back-and-forth inlet/outlet (+ extra pins)'",
+  "per_metric": {
+   "pins": {
+    "agree": 6,
+    "reversed": 1,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 201,
+     "c2670": 127,
+     "c3540": 121,
+     "c432": 26,
+     "c880": 17,
+     "s1238": 30,
+     "s641": -44
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Table VII mechanism: fabric pins, depth 2 vs depth 0",
+  "expected": "depth2 > depth0 (lower is better)",
+  "paper": "'back-and-forth inlet/outlet (+ extra pins)'",
+  "per_metric": {
+   "pins": {
+    "agree": 6,
+    "reversed": 1,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 108,
+     "c2670": 62,
+     "c3540": 49,
+     "c432": 2,
+     "c880": 15,
+     "s1238": 37,
+     "s641": -24
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Table IV: case 1 (no strategy, OpenFPGA-like) vs case 4 (SheLL)",
+  "expected": "case1_nostrategy_openfpga_like > case4_shell (lower is better)",
+  "paper": "case 1 worse on 5/5",
+  "per_metric": {
+   "area": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 90.8723,
+     "c2670": 70.5677,
+     "c3540": 78.859,
+     "c432": 105.2797,
+     "c880": 110.5383,
+     "s1238": 64.745,
+     "s641": 111.3583
+    }
+   },
+   "power": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 7.8437,
+     "c2670": 6.1913,
+     "c3540": 7.3313,
+     "c432": 9.4077,
+     "c880": 10.2303,
+     "s1238": 6.8837,
+     "s641": 11.9293
+    }
+   },
+   "delay": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 1.575,
+     "c2670": 1.479,
+     "c3540": 1.5247,
+     "c432": 0.961,
+     "c880": 0.7083,
+     "s1238": 1.03,
+     "s641": 0.4233
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Table IV: case 3 (no strategy, MUX chains) vs case 4 (SheLL)",
+  "expected": "case3_nostrategy_muxchain > case4_shell (lower is better)",
+  "paper": "case 3 worse on 5/5",
+  "per_metric": {
+   "area": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 17.5877,
+     "c2670": 12.3997,
+     "c3540": 16.137,
+     "c432": 22.3283,
+     "c880": 25.4693,
+     "s1238": 12.242,
+     "s641": 23.1877
+    }
+   },
+   "power": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 2.8817,
+     "c2670": 2.0813,
+     "c3540": 2.566,
+     "c432": 3.4483,
+     "c880": 4.105,
+     "s1238": 2.0847,
+     "s641": 4.556
+    }
+   },
+   "delay": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 1.225,
+     "c2670": 0.979,
+     "c3540": 1.0707,
+     "c432": 0.3727,
+     "c880": 0.389,
+     "s1238": 0.621,
+     "s641": 0.225
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Ablation: SheLL without shrinking vs SheLL",
+  "expected": "ablation_shell_noshrink > case4_shell (lower is better)",
+  "paper": "step 8 reduces overhead (no number given)",
+  "per_metric": {
+   "area": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 18.546,
+     "c2670": 19.942,
+     "c3540": 23.55,
+     "c432": 22.299,
+     "c880": 25.665,
+     "s1238": 29.58,
+     "s641": 22.786
+    }
+   },
+   "power": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 1.9767,
+     "c2670": 2.6047,
+     "c3540": 3.6957,
+     "c432": 3.0273,
+     "c880": 3.3567,
+     "s1238": 5.603,
+     "s641": 4.0897
+    }
+   },
+   "delay": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.4417,
+     "c2670": 0.6353,
+     "c3540": 0.5317,
+     "c432": 1.0983,
+     "c880": 0.625,
+     "s1238": 0.5,
+     "s641": 0.2703
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Ablation: random selection vs SheLL selection (both shrunk, MUX chains)",
+  "expected": "ablation_random_shrink > case4_shell (lower is better)",
+  "paper": "selection drives overhead (Tables IV-VI)",
+  "per_metric": {
+   "area": {
+    "agree": 0,
+    "reversed": 7,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -4.276,
+     "c2670": -4.5087,
+     "c3540": -1.713,
+     "c432": -1.954,
+     "c880": -1.9657,
+     "s1238": -2.101,
+     "s641": -6.2137
+    }
+   },
+   "power": {
+    "agree": 0,
+    "reversed": 7,
+    "tie": 0,
+    "n": 7,
+    "verdict": "REVERSED",
+    "difference_worse_minus_better": {
+     "c1908": -0.337,
+     "c2670": -0.492,
+     "c3540": -0.3713,
+     "c432": -0.2017,
+     "c880": -0.1803,
+     "s1238": -0.5367,
+     "s641": -0.9257
+    }
+   },
+   "delay": {
+    "agree": 3,
+    "reversed": 3,
+    "tie": 1,
+    "n": 7,
+    "verdict": "mixed",
+    "difference_worse_minus_better": {
+     "c1908": 0.475,
+     "c2670": -0.0103,
+     "c3540": 0.241,
+     "c432": -0.3917,
+     "c880": -0.153,
+     "s1238": 0.0907,
+     "s641": -0.194
+    }
+   }
+  },
+  "verdict": "partly reversed"
+ },
+ {
+  "trend": "Table I: ROUTE on CLB LUTs vs ROUTE on MUX chains (bitstream after shrink)",
+  "expected": "ablation_shell_lut_route > case4_shell (lower is better)",
+  "paper": "MUX chains need fewer resources",
+  "per_metric": {
+   "bits_emitted_equivalent": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 4914,
+     "c2670": 7476,
+     "c3540": 9688,
+     "c432": 1092,
+     "c880": 1806,
+     "s1238": 3262,
+     "s641": 2282
+    }
+   },
+   "area": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 37.754,
+     "c2670": 38.618,
+     "c3540": 35.773,
+     "c432": 38.21,
+     "c880": 28.163,
+     "s1238": 31.913,
+     "s641": 35.428
+    }
+   },
+   "delay": {
+    "agree": 7,
+    "reversed": 0,
+    "tie": 0,
+    "n": 7,
+    "verdict": "agrees",
+    "difference_worse_minus_better": {
+     "c1908": 0.3167,
+     "c2670": 0.5313,
+     "c3540": 0.2837,
+     "c432": 0.667,
+     "c880": 0.3747,
+     "s1238": 0.318,
+     "s641": 0.1623
+    }
+   }
+  },
+  "verdict": "agrees"
+ },
+ {
+  "trend": "Table I: bitstream without vs with MUX chains (same SheLL mapping)",
+  "paper": "fewer resources with MUX chains",
+  "agree": 7,
+  "n": 7,
+  "verdict": "agrees"
+ }
+]

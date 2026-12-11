@@ -1,0 +1,55 @@
+ E7 {'status': 'broken (no more DIPs)', 'dips': 14, 'key_bits': 36, 'seconds': 0.04, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 27, 'bench': 'c17', 'scheme': 'shell', 'target_bits': 36}
+saved results/E7_sat_attack.json (1 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 4, 'key_bits': 6, 'seconds': 0.0, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 6, 'bench': 'c17', 'scheme': 'rll', 'target_bits': 36}
+saved results/E7_sat_attack.json (2 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 11, 'key_bits': 24, 'seconds': 0.04, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 12, 'bench': 'c17', 'scheme': 'rlut', 'target_bits': 36}
+saved results/E7_sat_attack.json (3 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 17, 'key_bits': 36, 'seconds': 0.05, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 31, 'bench': 's27', 'scheme': 'shell', 'target_bits': 36}
+saved results/E7_sat_attack.json (4 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 6, 'key_bits': 10, 'seconds': 0.02, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 10, 'bench': 's27', 'scheme': 'rll', 'target_bits': 36}
+saved results/E7_sat_attack.json (5 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 16, 'key_bits': 36, 'seconds': 0.08, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 14, 'bench': 's27', 'scheme': 'rlut', 'target_bits': 36}
+saved results/E7_sat_attack.json (6 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 232, 'key_bits': 268, 'seconds': 52.33, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 238, 'bench': 'c432', 'scheme': 'shell', 'target_bits': 268}
+saved results/E7_sat_attack.json (7 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 65, 'key_bits': 160, 'seconds': 1.82, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 133, 'bench': 'c432', 'scheme': 'rll', 'target_bits': 268}
+saved results/E7_sat_attack.json (8 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 126, 'key_bits': 268, 'seconds': 2.61, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 242, 'bench': 'c432', 'scheme': 'rlut', 'target_bits': 268}
+saved results/E7_sat_attack.json (9 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 147, 'key_bits': 196, 'seconds': 20.0, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 132, 'bench': 'c499', 'scheme': 'shell', 'target_bits': 196}
+saved results/E7_sat_attack.json (10 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 59, 'key_bits': 196, 'seconds': 6.23, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 130, 'bench': 'c499', 'scheme': 'rll', 'target_bits': 196}
+saved results/E7_sat_attack.json (11 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 103, 'key_bits': 196, 'seconds': 7.32, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 132, 'bench': 'c499', 'scheme': 'rlut', 'target_bits': 196}
+saved results/E7_sat_attack.json (12 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 68, 'key_bits': 180, 'seconds': 2.34, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 156, 'bench': 's298', 'scheme': 'shell', 'target_bits': 180}
+saved results/E7_sat_attack.json (13 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 21, 'key_bits': 119, 'seconds': 0.11, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 109, 'bench': 's298', 'scheme': 'rll', 'target_bits': 180}
+saved results/E7_sat_attack.json (14 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 58, 'key_bits': 180, 'seconds': 0.37, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 146, 'bench': 's298', 'scheme': 'rlut', 'target_bits': 180}
+saved results/E7_sat_attack.json (15 rows)
+ E7 {'status': 'timeout', 'dips': 301, 'key_bits': 612, 'seconds': 301.08, 'timeout': 300.0, 'bench': 's641', 'scheme': 'shell', 'target_bits': 612}
+saved results/E7_sat_attack.json (16 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 30, 'key_bits': 379, 'seconds': 1.52, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 234, 'bench': 's641', 'scheme': 'rll', 'target_bits': 612}
+saved results/E7_sat_attack.json (17 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 134, 'key_bits': 612, 'seconds': 7.83, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 359, 'bench': 's641', 'scheme': 'rlut', 'target_bits': 612}
+saved results/E7_sat_attack.json (18 rows)
+ E7 {'status': 'timeout', 'dips': 108, 'key_bits': 450, 'seconds': 321.82, 'timeout': 300.0, 'bench': 'c880', 'scheme': 'shell', 'target_bits': 450}
+saved results/E7_sat_attack.json (19 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 65, 'key_bits': 383, 'seconds': 10.38, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 326, 'bench': 'c880', 'scheme': 'rll', 'target_bits': 450}
+saved results/E7_sat_attack.json (20 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 108, 'key_bits': 450, 'seconds': 3.46, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 337, 'bench': 'c880', 'scheme': 'rlut', 'target_bits': 450}
+saved results/E7_sat_attack.json (21 rows)
+ E7 {'status': 'timeout', 'dips': 115, 'key_bits': 612, 'seconds': 321.04, 'timeout': 300.0, 'bench': 'c1355', 'scheme': 'shell', 'target_bits': 612}
+saved results/E7_sat_attack.json (22 rows)
+ E7 {'status': 'timeout', 'dips': 50, 'key_bits': 546, 'seconds': 305.0, 'timeout': 300.0, 'bench': 'c1355', 'scheme': 'rll', 'target_bits': 612}
+saved results/E7_sat_attack.json (23 rows)
+ E7 {'status': 'broken (no more DIPs)', 'dips': 178, 'key_bits': 612, 'seconds': 258.59, 'timeout': 300.0, 'recovered_key_equivalent': True, 'proof': 'global SAT miter', 'bits_equal_to_correct_key': 350, 'bench': 'c1355', 'scheme': 'rlut', 'target_bits': 612}
+saved results/E7_sat_attack.json (24 rows)
+ E7 {'status': 'timeout', 'dips': 52, 'key_bits': 1328, 'seconds': 302.78, 'timeout': 300.0, 'bench': 'c1908', 'scheme': 'shell', 'target_bits': 1328}
+saved results/E7_sat_attack.json (25 rows)
+ E7 {'status': 'timeout', 'dips': 31, 'key_bits': 880, 'seconds': 310.74, 'timeout': 300.0, 'bench': 'c1908', 'scheme': 'rll', 'target_bits': 1328}
+saved results/E7_sat_attack.json (26 rows)
+ E7 {'status': 'timeout', 'dips': 32, 'key_bits': 1328, 'seconds': 324.95, 'timeout': 300.0, 'bench': 'c1908', 'scheme': 'rlut', 'target_bits': 1328}
+saved results/E7_sat_attack.json (27 rows)
+done in 2589 s

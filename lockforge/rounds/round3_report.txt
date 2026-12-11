@@ -1,0 +1,10 @@
+- s27.bench: CORRECT (0.64s gen, 0.01s check) key_bits=28 cov=0.9 luts=3 bits 248->28 B2=1.0 B6=1.0 HD=0.0994
+- c17.bench: CORRECT (0.40s gen, 0.01s check) key_bits=30 cov=0.8333 luts=3 bits 248->30 B2=1.0 B6=1.0 HD=0.4126
+- c432.bench: CORRECT (0.39s gen, 0.1s check) key_bits=118 cov=0.925 luts=5 bits 232->118 B2=1.0 B6=1.0 HD=0.229
+- c499.bench: CORRECT (0.44s gen, 0.6s check) key_bits=86 cov=0.6485 luts=3 bits 236->86 B2=1.0 B6=0.814 HD=0.0082
+- c880.bench: CORRECT (0.30s gen, 0.12s check) key_bits=54 cov=0.5561 luts=2 bits 244->54 B2=1.0 B6=0.9815 HD=0.0309
+- c1355.bench: CORRECT (0.45s gen, 0.36s check) key_bits=108 cov=0.9652 luts=5 bits 234->108 B2=1.0 B6=0.963 HD=0.0712
+- c2670.bench: CORRECT (0.35s gen, 1.58s check) key_bits=302 cov=0.6102 luts=15 bits 3310->302 B2=1.0 B6=0.945 HD=0.0416
+- s298.bench: CORRECT (0.40s gen, 0.23s check) key_bits=282 cov=0.521 luts=15 bits 864->282 B2=1.0 B6=0.885 HD=0.1109
+- s641.bench: CORRECT (0.28s gen, 0.06s check) key_bits=66 cov=0.5858 luts=3 bits 242->66 B2=1.0 B6=1.0 HD=0.042
+overall: CORRECT pass 9/9

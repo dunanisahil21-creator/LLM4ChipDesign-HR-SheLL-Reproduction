@@ -1,0 +1,33 @@
+- c17.bench: CORRECT (0.55s gen, 0.01s check) key_bits=30 cov=0.8333 luts=3 bits 248->30 B2=1.0 B6=1.0 HD=0.4126
+- c432.bench: CRASH (0.40s)
+Traceback (most recent call last):
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 983, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 968, in main
+    text, key = redact(nl, args)
+                ~~~~~~^^^^^^^^^^
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 613, in redact
+    L["level"] = level[L["root"]]
+                 ~~~~~^^^^^^^^^^^
+KeyError: '416__d1'
+
+- c499.bench: CORRECT (0.41s gen, 0.58s check) key_bits=86 cov=0.6485 luts=3 bits 236->86 B2=1.0 B6=0.814 HD=0.0082
+- c880.bench: CORRECT (0.30s gen, 0.12s check) key_bits=54 cov=0.5561 luts=2 bits 244->54 B2=1.0 B6=0.9815 HD=0.0309
+- c1355.bench: CRASH (0.43s)
+Traceback (most recent call last):
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 983, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 968, in main
+    text, key = redact(nl, args)
+                ~~~~~~^^^^^^^^^^
+  File "/home/claude/work/LLM4ChipDesign-HR-SheLL-Reproduction/shell_redact.py", line 613, in redact
+    L["level"] = level[L["root"]]
+                 ~~~~~^^^^^^^^^^^
+KeyError: '1016__d0'
+
+- c2670.bench: CORRECT (0.36s gen, 1.7s check) key_bits=302 cov=0.6102 luts=15 bits 3310->302 B2=1.0 B6=0.945 HD=0.0416
+- s298.bench: INCORRECT (0.40s gen, 0.23s check) key_bits=234 cov=0.479 luts=12 bits 870->234 B2=1.0 B6=0.855 HD=0.0988 FAILED={'S_all': False, 'S5_candidates_earlier_only': False}
+- s641.bench: CORRECT (0.29s gen, 0.06s check) key_bits=66 cov=0.5858 luts=3 bits 242->66 B2=1.0 B6=1.0 HD=0.042
+overall: INCORRECT pass 5/8

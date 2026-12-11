@@ -1,0 +1,552 @@
+{
+ "scheme": "SheLL (DATE 2023) reproduction",
+ "version": "7.0",
+ "seed": 1,
+ "input": "c17.bench",
+ "params": {
+  "K": 4,
+  "N": 8,
+  "coverage": 0.5,
+  "objectives": "hhllhl",
+  "weights": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "route_width": 4,
+  "out_width": 4,
+  "lgc_depth": 0,
+  "lgc_per_hub": 2,
+  "max_frac": 0.1,
+  "stop_at_coverage": false,
+  "gain_window": 10,
+  "lut_budget": 4,
+  "io_model": "tile",
+  "pins_per_tile": 16,
+  "pins_per_edge": 8,
+  "shrink": true,
+  "selection": "shell",
+  "route_impl": "muxchain",
+  "mux_style": "mux"
+ },
+ "summary": {
+  "tfr": "targeted for redaction (TfR): hubs + LGC part, see selection",
+  "tfr_coverage": 1.0,
+  "coverage_target": 0.5,
+  "coverage_met": true,
+  "route_share": 0.7143,
+  "route_connections": 10,
+  "hubs": 2,
+  "lgc_gates": 2,
+  "lgc_at_depth0": 2,
+  "lgc_depth_histogram": {
+   "0": 2
+  },
+  "mux_chains": {
+   "route_impl": "muxchain",
+   "chains": 10,
+   "lut_input_chains": 7,
+   "output_chains": 3,
+   "m4": 10,
+   "m2": 0,
+   "requested_width": {
+    "lut_in": 4,
+    "out": 4
+   },
+   "short_chains": 0,
+   "wire_chains": 0
+  },
+  "fit": {
+   "iterations": 1,
+   "enlargements": 0,
+   "fabric_grew": false,
+   "initial_side": 1,
+   "final_side": 1,
+   "shortages": []
+  },
+  "bitstream": {
+   "with_mux_chains": {
+    "pre_shrink": 216,
+    "post_shrink": 36
+   },
+   "without_mux_chains": {
+    "pre_shrink": 832,
+    "post_shrink": 176
+   },
+   "emitted": "with_mux_chains"
+  },
+  "utilization_pre_shrink": {
+   "luts": 0.375,
+   "pins": 0.4375
+  },
+  "fallbacks": []
+ },
+ "key_bits": 36,
+ "key_inputs": [
+  "cfg_0",
+  "cfg_1",
+  "cfg_2",
+  "cfg_3",
+  "cfg_4",
+  "cfg_5",
+  "cfg_6",
+  "cfg_7",
+  "cfg_8",
+  "cfg_9",
+  "cfg_10",
+  "cfg_11",
+  "cfg_12",
+  "cfg_13",
+  "cfg_14",
+  "cfg_15",
+  "cfg_16",
+  "cfg_17",
+  "cfg_18",
+  "cfg_19",
+  "cfg_20",
+  "cfg_21",
+  "cfg_22",
+  "cfg_23",
+  "cfg_24",
+  "cfg_25",
+  "cfg_26",
+  "cfg_27",
+  "cfg_28",
+  "cfg_29",
+  "cfg_30",
+  "cfg_31",
+  "cfg_32",
+  "cfg_33",
+  "cfg_34",
+  "cfg_35"
+ ],
+ "bitstream": "010111101011111010101011001101000001",
+ "correct_key": {
+  "cfg_0": 0,
+  "cfg_1": 1,
+  "cfg_2": 0,
+  "cfg_3": 1,
+  "cfg_4": 1,
+  "cfg_5": 1,
+  "cfg_6": 1,
+  "cfg_7": 0,
+  "cfg_8": 1,
+  "cfg_9": 0,
+  "cfg_10": 1,
+  "cfg_11": 1,
+  "cfg_12": 1,
+  "cfg_13": 1,
+  "cfg_14": 1,
+  "cfg_15": 0,
+  "cfg_16": 1,
+  "cfg_17": 0,
+  "cfg_18": 1,
+  "cfg_19": 0,
+  "cfg_20": 1,
+  "cfg_21": 0,
+  "cfg_22": 1,
+  "cfg_23": 1,
+  "cfg_24": 0,
+  "cfg_25": 0,
+  "cfg_26": 1,
+  "cfg_27": 1,
+  "cfg_28": 0,
+  "cfg_29": 1,
+  "cfg_30": 0,
+  "cfg_31": 0,
+  "cfg_32": 0,
+  "cfg_33": 0,
+  "cfg_34": 0,
+  "cfg_35": 1
+ },
+ "selection": {
+  "redacted_gates": [
+   "10",
+   "22",
+   "11",
+   "16"
+  ],
+  "hubs": [
+   "10",
+   "11"
+  ],
+  "lgc": [
+   "22",
+   "16"
+  ],
+  "lgc_attach": [
+   {
+    "lgc": "22",
+    "depth": 0
+   },
+   {
+    "lgc": "16",
+    "depth": 0
+   }
+  ],
+  "coverage": 1.0,
+  "coverage_met": true,
+  "budget_exceeded": false,
+  "est_luts": 4.0,
+  "top_scores": [
+   [
+    "11",
+    3.8056
+   ],
+   [
+    "16",
+    3.4189
+   ],
+   [
+    "23",
+    3.2911
+   ],
+   [
+    "22",
+    3.0442
+   ],
+   [
+    "19",
+    3.0119
+   ],
+   [
+    "10",
+    2.0
+   ]
+  ]
+ },
+ "route_lgc": {
+  "route_connections": 10,
+  "lgc_gates": 4,
+  "route_share": 0.7142857142857143
+ },
+ "fabric": {
+  "K": 4,
+  "N": 8,
+  "grid_side": 1,
+  "tiles": 1,
+  "lut_capacity": 8,
+  "pin_capacity": 16,
+  "luts_used": 3,
+  "fabric_inputs": 4,
+  "extra_decoy_pins": 0,
+  "output_branches": 3,
+  "pins_used": 7,
+  "enlargements": 0,
+  "fit_log": [
+   {
+    "iteration": 1,
+    "side": 1,
+    "lut_capacity": 8,
+    "pin_capacity": 16,
+    "luts_needed": 3,
+    "pins_needed": 7,
+    "fits": true,
+    "shortage": []
+   }
+  ],
+  "lut_utilization_pre_shrink": 0.375,
+  "pin_utilization_pre_shrink": 0.4375
+ },
+ "luts": [
+  {
+   "id": 0,
+   "tile": 0,
+   "k": 2,
+   "support": 2,
+   "root": "11",
+   "members": [
+    "11"
+   ],
+   "pins": [
+    0,
+    1
+   ],
+   "cfg": [
+    "cfg_4",
+    "cfg_5",
+    "cfg_6",
+    "cfg_7"
+   ],
+   "out_net": "shl_l0_o"
+  },
+  {
+   "id": 1,
+   "tile": 0,
+   "k": 2,
+   "support": 2,
+   "root": "16",
+   "members": [
+    "16"
+   ],
+   "pins": [
+    2,
+    3
+   ],
+   "cfg": [
+    "cfg_12",
+    "cfg_13",
+    "cfg_14",
+    "cfg_15"
+   ],
+   "out_net": "shl_l1_o"
+  },
+  {
+   "id": 2,
+   "tile": 0,
+   "k": 3,
+   "support": 3,
+   "root": "22",
+   "members": [
+    "10",
+    "22"
+   ],
+   "pins": [
+    4,
+    5,
+    6
+   ],
+   "cfg": [
+    "cfg_22",
+    "cfg_23",
+    "cfg_24",
+    "cfg_25",
+    "cfg_26",
+    "cfg_27",
+    "cfg_28",
+    "cfg_29"
+   ],
+   "out_net": "shl_l2_o"
+  }
+ ],
+ "chains": [
+  {
+   "id": 0,
+   "kind": "lut_in",
+   "candidates": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "true_index": 2,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_0",
+    "cfg_1"
+   ],
+   "out_net": "shl_l0_p0",
+   "owner": 0
+  },
+  {
+   "id": 1,
+   "kind": "lut_in",
+   "candidates": [
+    "1",
+    "3",
+    "6",
+    "2"
+   ],
+   "true_index": 2,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_2",
+    "cfg_3"
+   ],
+   "out_net": "shl_l0_p1",
+   "owner": 0
+  },
+  {
+   "id": 2,
+   "kind": "lut_in",
+   "candidates": [
+    "3",
+    "shl_l0_o",
+    "2",
+    "1"
+   ],
+   "true_index": 1,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_8",
+    "cfg_9"
+   ],
+   "out_net": "shl_l1_p0",
+   "owner": 1
+  },
+  {
+   "id": 3,
+   "kind": "lut_in",
+   "candidates": [
+    "1",
+    "3",
+    "6",
+    "2"
+   ],
+   "true_index": 3,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_10",
+    "cfg_11"
+   ],
+   "out_net": "shl_l1_p1",
+   "owner": 1
+  },
+  {
+   "id": 4,
+   "kind": "lut_in",
+   "candidates": [
+    "3",
+    "1",
+    "shl_l0_o",
+    "6"
+   ],
+   "true_index": 1,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_16",
+    "cfg_17"
+   ],
+   "out_net": "shl_l2_p0",
+   "owner": 2
+  },
+  {
+   "id": 5,
+   "kind": "lut_in",
+   "candidates": [
+    "shl_l0_o",
+    "shl_l1_o",
+    "2",
+    "3"
+   ],
+   "true_index": 1,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_18",
+    "cfg_19"
+   ],
+   "out_net": "shl_l2_p1",
+   "owner": 2
+  },
+  {
+   "id": 6,
+   "kind": "lut_in",
+   "candidates": [
+    "1",
+    "3",
+    "shl_l0_o",
+    "shl_l1_o"
+   ],
+   "true_index": 1,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_20",
+    "cfg_21"
+   ],
+   "out_net": "shl_l2_p2",
+   "owner": 2
+  },
+  {
+   "id": 7,
+   "kind": "out",
+   "candidates": [
+    "shl_l0_o",
+    "3",
+    "1",
+    "2"
+   ],
+   "true_index": 0,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_30",
+    "cfg_31"
+   ],
+   "out_net": "shl_o0",
+   "branch": 0
+  },
+  {
+   "id": 8,
+   "kind": "out",
+   "candidates": [
+    "shl_l1_o",
+    "2",
+    "6",
+    "shl_l0_o"
+   ],
+   "true_index": 0,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_32",
+    "cfg_33"
+   ],
+   "out_net": "shl_o1",
+   "branch": 1
+  },
+  {
+   "id": 9,
+   "kind": "out",
+   "candidates": [
+    "1",
+    "2",
+    "shl_l2_o",
+    "3"
+   ],
+   "true_index": 2,
+   "cells": [
+    "M4"
+   ],
+   "sel_cfg": [
+    "cfg_34",
+    "cfg_35"
+   ],
+   "out_net": "22",
+   "branch": 2
+  }
+ ],
+ "bitstream_stats": {
+  "pre_shrink": {
+   "luts": 8,
+   "lut_bits": 128,
+   "lut_in_chains": 32,
+   "out_tracks": 12,
+   "route_bits": 88,
+   "bits": 216,
+   "mux2_cells": 252,
+   "m4": 44,
+   "m2": 0
+  },
+  "post_shrink": {
+   "luts": 3,
+   "lut_bits": 16,
+   "route_bits": 20,
+   "bits": 36,
+   "m4": 10,
+   "m2": 0,
+   "mux2_cells": 43,
+   "lut_in_chains": 7,
+   "out_tracks": 3
+  },
+  "reduction": 0.8333
+ }
+}

@@ -1,0 +1,11 @@
+- s27.bench: CORRECT (0.46s gen, 0.02s check) key_bits=40 cov=0.9 luts=4 bits 212->40 B2=1.0 B6=1.0 HD=0.3689
+- c17.bench: CORRECT (0.46s gen, 0.01s check) key_bits=34 cov=0.8333 luts=3 bits 216->34 B2=1.0 B6=0.9412 HD=0.4296
+- c432.bench: CORRECT (0.41s gen, 0.37s check) key_bits=308 cov=1.0 luts=16 bits 1960->308 B2=1.0 B6=0.985 HD=0.42
+- c499.bench: CORRECT (0.50s gen, 0.2s check) key_bits=194 cov=0.8416 luts=8 bits 838->194 B2=1.0 B6=1.0 HD=0.0082
+- c880.bench: CORRECT (0.28s gen, 0.95s check) key_bits=582 cov=0.6945 luts=35 bits 1928->582 B2=1.0 B6=0.95 HD=0.1135
+- c1355.bench: CORRECT (0.57s gen, 1.42s check) key_bits=612 cov=1.0 luts=55 bits 3508->612 B2=1.0 B6=0.915 HD=0.0124
+- c1908.bench: CORRECT (0.45s gen, 2.03s check) key_bits=1328 cov=0.8295 luts=86 bits 3514->1328 B2=1.0 B6=0.99 HD=0.4077
+- c2670.bench: CORRECT (0.41s gen, 6.54s check) key_bits=2072 cov=0.7804 luts=118 bits 5328->2072 B2=1.0 B6=0.88 HD=0.1043
+- c3540.bench: CORRECT (0.77s gen, 8.31s check) key_bits=2082 cov=0.8826 luts=154 bits 7886->2082 B2=1.0 B6=0.94 HD=0.3187
+- c5315.bench: CORRECT (0.63s gen, 6.01s check) key_bits=4094 cov=0.8435 luts=222 bits 13994->4094 B2=1.0 B6=0.955 HD=0.2392
+- c6288.bench: stopped by hand after >5 min in the checker; per instruction, c6288 is checked by simulation only from round 6 on

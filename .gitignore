@@ -1,0 +1,6 @@
+# regenerable intermediates (python experiments/run_experiments.py recreates them)
+results/work/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env

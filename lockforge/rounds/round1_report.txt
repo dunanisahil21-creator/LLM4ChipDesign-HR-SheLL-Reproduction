@@ -1,0 +1,18 @@
+Round 1 (shell_redact v1, s27 only)
+Local execution of your code produced the following report (stdout/stderr tails and verification):
+[SheLL] benchmarks/golden/s27.bench: redacted 3 gates (1 hubs), coverage 0.90, LUTs 3, fabric 1x1 tiles, bitstream 248 -> 28 bits
+overall: INCORRECT  (0.01 s)
+  B4_key_inputs: PASS
+  B5_ports: PASS
+  B3_acyclic: PASS
+  B1_correct_key_equivalent: PASS
+  B2_wrong_keys_corrupt: PASS
+  B6_single_flips_mostly_corrupt: PASS
+  S_all: FAIL
+  B1_sat_proof = UNSAT (equivalent)
+  B2_corrupting_share = 1.0
+  B6_single_flip_corrupting_share = 1.0
+  S3_short_chains = 0
+Diagnosis: the failure was in the checker, not in the implementation. S_all took all()
+over every structure entry starting with "S", including the integer S3_short_chains = 0,
+which Python treats as False. Fix: only boolean entries count. After the fix: overall CORRECT.

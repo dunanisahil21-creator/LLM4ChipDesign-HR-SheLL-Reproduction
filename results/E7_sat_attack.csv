@@ -1,0 +1,28 @@
+status,dips,key_bits,seconds,timeout,recovered_key_equivalent,proof,bits_equal_to_correct_key,bench,scheme,target_bits
+broken (no more DIPs),14,36,0.04,300.0,True,global SAT miter,27,c17,shell,36
+broken (no more DIPs),4,6,0.0,300.0,True,global SAT miter,6,c17,rll,36
+broken (no more DIPs),11,24,0.04,300.0,True,global SAT miter,12,c17,rlut,36
+broken (no more DIPs),17,36,0.05,300.0,True,global SAT miter,31,s27,shell,36
+broken (no more DIPs),6,10,0.02,300.0,True,global SAT miter,10,s27,rll,36
+broken (no more DIPs),16,36,0.08,300.0,True,global SAT miter,14,s27,rlut,36
+broken (no more DIPs),232,268,52.33,300.0,True,global SAT miter,238,c432,shell,268
+broken (no more DIPs),65,160,1.82,300.0,True,global SAT miter,133,c432,rll,268
+broken (no more DIPs),126,268,2.61,300.0,True,global SAT miter,242,c432,rlut,268
+broken (no more DIPs),147,196,20.0,300.0,True,global SAT miter,132,c499,shell,196
+broken (no more DIPs),59,196,6.23,300.0,True,global SAT miter,130,c499,rll,196
+broken (no more DIPs),103,196,7.32,300.0,True,global SAT miter,132,c499,rlut,196
+broken (no more DIPs),68,180,2.34,300.0,True,global SAT miter,156,s298,shell,180
+broken (no more DIPs),21,119,0.11,300.0,True,global SAT miter,109,s298,rll,180
+broken (no more DIPs),58,180,0.37,300.0,True,global SAT miter,146,s298,rlut,180
+timeout,301,612,301.08,300.0,,,,s641,shell,612
+broken (no more DIPs),30,379,1.52,300.0,True,global SAT miter,234,s641,rll,612
+broken (no more DIPs),134,612,7.83,300.0,True,global SAT miter,359,s641,rlut,612
+timeout,108,450,321.82,300.0,,,,c880,shell,450
+broken (no more DIPs),65,383,10.38,300.0,True,global SAT miter,326,c880,rll,450
+broken (no more DIPs),108,450,3.46,300.0,True,global SAT miter,337,c880,rlut,450
+timeout,115,612,321.04,300.0,,,,c1355,shell,612
+timeout,50,546,305.0,300.0,,,,c1355,rll,612
+broken (no more DIPs),178,612,258.59,300.0,True,global SAT miter,350,c1355,rlut,612
+timeout,52,1328,302.78,300.0,,,,c1908,shell,1328
+timeout,31,880,310.74,300.0,,,,c1908,rll,1328
+timeout,32,1328,324.95,300.0,,,,c1908,rlut,1328
