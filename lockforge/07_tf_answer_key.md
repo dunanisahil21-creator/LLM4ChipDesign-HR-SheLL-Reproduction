@@ -2,7 +2,7 @@
 
 Do not give this file to the judge. The judge gets `judge_packet/prompt_10_tf_statements.md`, which holds the statements alone.
 
-## Prompt 7 (as sent to LLM-A, which has the paper)
+## Prompt 7 (slide template, applied by LLM-A, which has the paper; the student asked for 10 T/F statements in plain words, see the chat link)
 
 > Generate 10 conceptual questions regarding the implementation with only true/false answers. They must be grounded in the paper (cite where) and in the code (cite the function), and roughly half must be FALSE statements.
 

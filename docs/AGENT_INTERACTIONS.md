@@ -2,6 +2,28 @@
 
 This file records every prompt, reply, local run and fix in the reproduction of SheLL (Kamali et al., DATE 2023) with the LockForge workflow. The raw material lives in `lockforge/`: prompts and replies as Markdown and JSON, every run report under `lockforge/rounds/`, and every code version under `lockforge/versions/`.
 
+## Prompt and reply logs
+
+- Full LLM-A (coder) chat, Claude: https://claude.ai/share/112a47fd-8719-4df8-b324-033e2fb50c22
+- LLM-B (judge) chat, Gemini: https://share.gemini.google/VRtbvRmmiQ7M
+
+The two models were used in different ways. The judge prompts (LLM-B, 0 and 8 to 10) were built by `lockforge/judge_packet/build_packet.py` and pasted into Gemini word for word. LLM-A worked as an agent in one long chat: the student gave the task and later instructions in plain words, and LLM-A applied the LockForge slide templates for prompts 0 to 7 itself, running the code in its own sandbox. Where a repo file shows the text of one of prompts 0 to 7, that text is the slide template as LLM-A applied it, not a message that was sent. The header of `lockforge/03_bcsrp_checklist.yaml` says "as sent"; that file was judged, so it stays unchanged. The student's actual messages are in the Claude chat link.
+
+| Prompt | Text in the repo | Reply in the repo | Status |
+|---|---|---|---|
+| 0, system prompt, LLM-A | `lockforge/01_forethought.md`, section "System prompt (LLM-A)" (slide template) | none (role only) | agent run, summarized; full text in the chat link |
+| 0, system prompt, LLM-B | `lockforge/judge_packet/out/00_system.txt` | none (sent first, before prompt 8) | sent word for word |
+| 1, overview | `lockforge/01_forethought.md` and `lockforge/01b_forethought_fullpdf.md` (slide template) | same files, "Reply 1" (01b is the redo from the full PDF) | agent run, summarized; full text in the chat link |
+| 2, concepts | same two files (slide template) | `lockforge/02_concepts.json`, `lockforge/02b_concepts_fullpdf.json` | agent run, summarized; full text in the chat link |
+| 3, BCSRP checklist | header comment of `lockforge/03_bcsrp_checklist.yaml` (slide template) | the YAML itself, append-only (S9 added in round 2, 13 items in round 6) | agent run, summarized; full text in the chat link |
+| 4, first implementation | no separate copy; the requirements LLM-A worked to are summarized in `docs/AGENT_INTERACTIONS.md`, Steps 3 and 4 | `lockforge/versions/shell_redact_v1.py` | agent run, summarized; full text in the chat link |
+| 5, fix from the local run | the real run reports, unedited: `lockforge/rounds/round1_report.txt` to `round9_report.txt` | `lockforge/versions/shell_redact_v2.py` to `v7.py`; diagnosis and fix per round in `docs/AGENT_INTERACTIONS.md` | agent run, summarized; full text in the chat link |
+| 6, patch failing checklist items | the failing items appear in the same round reports (for example B7 in rounds 6 and 7) | same code versions and round table | agent run, summarized; full text in the chat link |
+| 7, T/F statements | `lockforge/07_tf_answer_key.md`, section "Prompt 7" (slide template) | same file (statements and answer key); statements alone in `lockforge/judge_packet/prompt_10_tf_statements.md` | agent run, summarized; full text in the chat link |
+| 8, explain (LLM-B) | `lockforge/judge_packet/out/08_explain.txt` | `lockforge/judge_results/08_explain_reply.md` | sent word for word (followed by one accidental extra message, see the judge round in `docs/AGENT_INTERACTIONS.md`) |
+| 9, BCSRP score (LLM-B) | `lockforge/judge_packet/out/09_score.txt` | `lockforge/judge_results/09_score_reply.md` | sent word for word |
+| 10, T/F answers (LLM-B) | `lockforge/judge_packet/out/10_tf.txt` | `lockforge/judge_results/10_tf_reply.md` | sent word for word |
+
 ## Roles
 
 | Role | Model | Sees the paper | What it did |
@@ -44,9 +66,9 @@ What the full PDF changed (the table in `01b_forethought_fullpdf.md` has the det
 
 ## Steps 3 and 4: implementation and refinement rounds (prompts 4, 5, 6)
 
-Prompt 4 asked for one Python file with the fixed CLI `python shell_redact.py --in <golden.bench> --out <locked.bench> --key-out <key.json> --seed <int> [--<param> <value> ...]`, with cfg bits as new primary inputs, LUTs as MUX trees and the MUX-chain mapping, tested on s27 first. The independent checker `tools/check.py` has its own parser, simulator and SAT miter, and never imports the implementation.
+Prompt 4 (the slide template, applied by LLM-A; not sent as a separate message) calls for one Python file with the fixed CLI `python shell_redact.py --in <golden.bench> --out <locked.bench> --key-out <key.json> --seed <int> [--<param> <value> ...]`, with cfg bits as new primary inputs, LUTs as MUX trees and the MUX-chain mapping, tested on s27 first. The independent checker `tools/check.py` has its own parser, simulator and SAT miter, and never imports the implementation.
 
-Every round below follows prompt 5 ("Local execution of your code produced the following report ... Diagnose the root cause, fix it while keeping the paper's mechanisms intact, and return the complete corrected file") or prompt 6 ("The following checklist items are not yet satisfied ... Patch the implementation").
+In every round below, LLM-A applied the slide's prompt 5 template ("Local execution of your code produced the following report ... Diagnose the root cause, fix it while keeping the paper's mechanisms intact, and return the complete corrected file") or prompt 6 ("The following checklist items are not yet satisfied ... Patch the implementation") itself: it ran the code in its sandbox, read the real report and patched the code.
 
 | Round | Code | Circuits | Result (real output in `lockforge/rounds/`) | Root cause | Fix |
 |---|---|---|---|---|---|
@@ -114,6 +136,12 @@ P_penalties 8 -> 11 added ['P9', 'P10', 'P11']
 - Local runs: 20/20 default and 4/4 wider-chain (round 9). Accepted: score >= 8, T/F >= 8/10, all runs pass.
 - The one FALSE item, C9 (SAT attack and overhead evaluation): the judge's reason is that `shell_redact.py` contains neither. Both are in separate tools outside the judged file, `attacks/sat_attack.py` and `tools/metrics.py`, with results in `docs/RESULTS.md` sections 2 to 5. A note was added to the README and to `docs/RESULTS.md` (section 6).
 - Documentation changes after the judge round, with no code change: the README and `docs/RESULTS.md` cite the 8-step flow as Sec. IV (Fig. 4) of the paper, and the README has a one-line erratum about the section numbers in the pre-PDF records (code docstring, original checklist references, first forethought). Those records stay unchanged because they were judged. `shell_redact.py` is byte-identical to the judged `lockforge/versions/shell_redact_v7.py`.
+
+## Prompt-log links (Dec 11, 03:30 ET, requested by the student)
+
+- Added the "Prompt and reply logs" section, with the Claude and Gemini chat links and the prompt table, to `README.md` and to this file.
+- Corrected labels that said prompts were "sent" when LLM-A had applied the slide templates itself. `lockforge/01_forethought.md` and `lockforge/01b_forethought_fullpdf.md` got a note at the top, and the 01b headings now say "applied again with the PDF" instead of "re-sent with the PDF attached". The prompt 7 heading in `lockforge/07_tf_answer_key.md` now says "slide template, applied by LLM-A" instead of "as sent". No prompt wording was changed or added.
+- Left unchanged because they were judged: the "Prompt 3 (as sent)" header of `lockforge/03_bcsrp_checklist.yaml`, `shell_redact.py`, and the judge packet. The prompt table notes the checklist header.
 
 ## Experiments
 

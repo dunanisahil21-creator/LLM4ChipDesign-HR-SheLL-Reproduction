@@ -1,10 +1,12 @@
 # Step 1 (redone): Forethought from the full PDF (LLM-A)
 
-The first forethought (`01_forethought.md`, `02_concepts.json`) was written before the full paper was available: the paper sites were blocked from the sandbox, and LLM-A worked from a web reader that returns summaries of the PDF. The user then attached the published PDF (DATE 2023, 6 pages, IEEE Xplore copy). Prompts 1 and 2 were sent again with the PDF attached, and the replies below replace the earlier ones. The earlier files are kept unchanged as part of the record.
+> Note: the prompt texts in this file are the LockForge slide templates that LLM-A applied during its agent run; they were not sent as separate messages. The student's actual messages are in the Claude chat: https://claude.ai/share/112a47fd-8719-4df8-b324-033e2fb50c22
+
+The first forethought (`01_forethought.md`, `02_concepts.json`) was written before the full paper was available: the paper sites were blocked from the sandbox, and LLM-A worked from a web reader that returns summaries of the PDF. The user then attached the published PDF (DATE 2023, 6 pages, IEEE Xplore copy). LLM-A applied prompts 1 and 2 again with the PDF, after the student asked for a redo from the PDF, and the replies below replace the earlier ones. The earlier files are kept unchanged as part of the record.
 
 Paper: H. M. Kamali, K. Z. Azar, F. Farahmandi, M. Tehranipoor, "SheLL: Shrinking eFPGA Fabrics for Logic Locking," DATE 2023, doi:10.23919/DATE56975.2023.10137211.
 
-## Prompt 1 (overview), re-sent with the PDF attached
+## Prompt 1 (overview), applied again with the PDF
 
 > Read the paper and explain the hardware IP redaction scheme in it briefly. Cover: threat model, what is inserted/removed, how the key or configuration restores functionality, and the algorithmic steps in order.
 
@@ -42,7 +44,7 @@ The bitstream (LUT contents and MUX-chain selects) is loaded after fabrication; 
 
 Benchmarks: PicoSoC, AES, FIR, SPMV, DLA (Table III). Four cases (Table IV): (1) no-strategy OpenFPGA, (2) module/cluster filtering OpenFPGA, (3) no-strategy FABulous, (4) SheLL with FABulous. SheLL lowers A/P/D overhead by 53%, 55% and 67% against cases 1 to 3. All fabrics resisted cyclic reduction + SAT attack for 48 hours. Table V repeats the comparison with the same ROUTE target. Table VI sweeps the objective vector (c1 to c5; c5 = {h,h,l,l,h,l} is the SheLL choice; c4 with high LUTR is worst everywhere). Table VII shows that LGC directly connected to ROUTE (depth 0) costs about half of depth 1 or 2.
 
-## Prompt 2 (concepts), re-sent with the PDF attached
+## Prompt 2 (concepts), applied again with the PDF
 
 > Can you list the crucial concepts of the hardware IP redaction scheme in this paper? Extract between 5 and 10 concepts that are precise enough to guide coding and to be checked in code. Also list the implementation parameters (with the paper's values where given), the benchmarks the paper uses, and every ambiguity / missing detail with the assumption you will make.
 > The user-specified run parameters are: {"K": 4, "N": 8, "coverage": 0.5, "objectives": "c5", "route_width": 4, "out_width": 4, "lgc_depth": 0, "shrink": true}

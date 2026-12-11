@@ -4,6 +4,28 @@ Reproduction of "SheLL: Shrinking eFPGA Fabrics for Logic Locking" (H. M. Kamali
 
 SheLL redacts a part of a design that is mostly routing (ROUTE) plus a small amount of logic directly attached to it (LGC). It maps the part into a custom eFPGA fabric, ROUTE onto MUX chains and LGC onto LUTs, then shrinks away every fabric resource the bitstream does not use. This repository implements that flow on gate-level BENCH netlists, following the LockForge workflow (LLM-A coder with the paper, LLM-B judge without it).
 
+## Prompt and reply logs
+
+- Full LLM-A (coder) chat, Claude: https://claude.ai/share/112a47fd-8719-4df8-b324-033e2fb50c22
+- LLM-B (judge) chat, Gemini: https://share.gemini.google/VRtbvRmmiQ7M
+
+The two models were used in different ways. The judge prompts (LLM-B, 0 and 8 to 10) were built by `lockforge/judge_packet/build_packet.py` and pasted into Gemini word for word. LLM-A worked as an agent in one long chat: the student gave the task and later instructions in plain words, and LLM-A applied the LockForge slide templates for prompts 0 to 7 itself, running the code in its own sandbox. Where a repo file shows the text of one of prompts 0 to 7, that text is the slide template as LLM-A applied it, not a message that was sent. The header of `lockforge/03_bcsrp_checklist.yaml` says "as sent"; that file was judged, so it stays unchanged. The student's actual messages are in the Claude chat link.
+
+| Prompt | Text in the repo | Reply in the repo | Status |
+|---|---|---|---|
+| 0, system prompt, LLM-A | `lockforge/01_forethought.md`, section "System prompt (LLM-A)" (slide template) | none (role only) | agent run, summarized; full text in the chat link |
+| 0, system prompt, LLM-B | `lockforge/judge_packet/out/00_system.txt` | none (sent first, before prompt 8) | sent word for word |
+| 1, overview | `lockforge/01_forethought.md` and `lockforge/01b_forethought_fullpdf.md` (slide template) | same files, "Reply 1" (01b is the redo from the full PDF) | agent run, summarized; full text in the chat link |
+| 2, concepts | same two files (slide template) | `lockforge/02_concepts.json`, `lockforge/02b_concepts_fullpdf.json` | agent run, summarized; full text in the chat link |
+| 3, BCSRP checklist | header comment of `lockforge/03_bcsrp_checklist.yaml` (slide template) | the YAML itself, append-only (S9 added in round 2, 13 items in round 6) | agent run, summarized; full text in the chat link |
+| 4, first implementation | no separate copy; the requirements LLM-A worked to are summarized in `docs/AGENT_INTERACTIONS.md`, Steps 3 and 4 | `lockforge/versions/shell_redact_v1.py` | agent run, summarized; full text in the chat link |
+| 5, fix from the local run | the real run reports, unedited: `lockforge/rounds/round1_report.txt` to `round9_report.txt` | `lockforge/versions/shell_redact_v2.py` to `v7.py`; diagnosis and fix per round in `docs/AGENT_INTERACTIONS.md` | agent run, summarized; full text in the chat link |
+| 6, patch failing checklist items | the failing items appear in the same round reports (for example B7 in rounds 6 and 7) | same code versions and round table | agent run, summarized; full text in the chat link |
+| 7, T/F statements | `lockforge/07_tf_answer_key.md`, section "Prompt 7" (slide template) | same file (statements and answer key); statements alone in `lockforge/judge_packet/prompt_10_tf_statements.md` | agent run, summarized; full text in the chat link |
+| 8, explain (LLM-B) | `lockforge/judge_packet/out/08_explain.txt` | `lockforge/judge_results/08_explain_reply.md` | sent word for word (followed by one accidental extra message, see the judge round in `docs/AGENT_INTERACTIONS.md`) |
+| 9, BCSRP score (LLM-B) | `lockforge/judge_packet/out/09_score.txt` | `lockforge/judge_results/09_score_reply.md` | sent word for word |
+| 10, T/F answers (LLM-B) | `lockforge/judge_packet/out/10_tf.txt` | `lockforge/judge_results/10_tf_reply.md` | sent word for word |
+
 ## Quick start
 
 ```bash

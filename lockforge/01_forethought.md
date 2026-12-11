@@ -1,5 +1,7 @@
 # Step 1: Forethought (LLM-A, with the paper)
 
+> Note: the prompt texts in this file are the LockForge slide templates that LLM-A applied during its agent run; they were not sent as separate messages. The student's actual messages are in the Claude chat: https://claude.ai/share/112a47fd-8719-4df8-b324-033e2fb50c22
+
 LLM-A for this run: Claude Opus 5.5 (Anthropic), used through claude.ai with a Linux sandbox.
 Paper given to LLM-A: H. M. Kamali, K. Z. Azar, F. Farahmandi, M. Tehranipoor, "SheLL: Shrinking eFPGA Fabrics for Logic Locking," DATE 2023, doi:10.23919/DATE56975.2023.10137211 (open PDF in the DATE 2023 proceedings archive, paper 562).
 
