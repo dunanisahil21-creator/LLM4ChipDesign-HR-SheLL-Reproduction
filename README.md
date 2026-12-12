@@ -4,6 +4,10 @@ Reproduction of "SheLL: Shrinking eFPGA Fabrics for Logic Locking" (H. M. Kamali
 
 SheLL redacts a part of a design that is mostly routing (ROUTE) plus a small amount of logic directly attached to it (LGC). It maps the part into a custom eFPGA fabric, ROUTE onto MUX chains and LGC onto LUTs, then shrinks away every fabric resource the bitstream does not use. This repository implements that flow on gate-level BENCH netlists, following the LockForge workflow (LLM-A coder with the paper, LLM-B judge without it).
 
+## Demo video
+
+5-minute demo (Google Drive, view access): https://drive.google.com/file/d/17BiZKJhlbzqm52YQdc8cydSl6SLHDQLU/view?usp=sharing
+
 ## Prompt and reply logs
 
 - Full LLM-A (coder) chat, Claude: https://claude.ai/share/112a47fd-8719-4df8-b324-033e2fb50c22
